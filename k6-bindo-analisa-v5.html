@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas Liburan — Mode 2: Analisa Pendapat (Bahasa Indonesia Kelas 6)</title>
+  <style>
+    :root {
+      --primary: #1E40AF;
+      --primary-light: #3B82F6;
+      --primary-bg: #EFF6FF;
+      --accent: #059669;
+      --accent-bg: #ECFDF5;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --card: #FFFFFF;
+      --bg: #F1F5F9;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #E2E8F0 0%, #F8FAFC 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 16px 12px 48px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.22);
+      margin-bottom: 18px;
+    }
+    .logo-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.16);
+      border: 2px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 3px;
+    }
+    .header-meta h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .header-meta .school {
+      font-size: 0.86rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+    .header-meta .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      color: #FFFFFF;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+      border: 1px solid #E2E8F0;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+
+    /* Rules & Info Box */
+    .rules-box {
+      background: var(--primary-bg);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0 18px;
+    }
+    .rules-box h3 {
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .rules-box ul {
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: #1E293B;
+    }
+    .rules-box li { margin-bottom: 5px; }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+    }
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s, background-color 0.18s, box-shadow 0.18s;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.26);
+    }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-success {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.26);
+    }
+    .btn-success:hover { background: #047857; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { background: #F8FAFC; }
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+    .btn-block { width: 100%; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .progress-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563EB, #10B981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .step-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .step-dot {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      background: #E2E8F0;
+      color: #64748B;
+    }
+    .step-dot.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .step-dot.done {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1.5px solid #6EE7B7;
+    }
+
+    /* Case Illustration */
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag-bab {
+      background: #DBEAFE;
+      color: #1E40AF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .tag-ref {
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .case-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .illustration-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      margin-bottom: 14px;
+      cursor: zoom-in;
+    }
+    .illustration-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: rgba(15, 23, 42, 0.76);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .question-box {
+      background: #FFFBEB;
+      border-left: 5px solid #F59E0B;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .question-box .q-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #B45309;
+      margin-bottom: 4px;
+    }
+    .question-box p {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .hint-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Live Word Meter & Feedback */
+    .meter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .word-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .word-badge.ok {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .word-badge.low {
+      background: var(--warn-bg);
+      color: #B45309;
+    }
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .feedback-box.error {
+      background: var(--danger-bg);
+      border: 1.5px solid #FCA5A5;
+      color: #991B1B;
+    }
+    .feedback-box.success {
+      background: var(--accent-bg);
+      border: 1.5px solid #6EE7B7;
+      color: #065F46;
+    }
+
+    /* Proof / Summary Card */
+    .proof-banner {
+      background: linear-gradient(135deg, #065F46 0%, #10B981 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .proof-banner h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-tile {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .stat-tile .st-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .stat-tile .st-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .recap-item {
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+    .recap-item h4 {
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .recap-item p {
+      font-size: 0.92rem;
+      color: #1E293B;
+      white-space: pre-wrap;
+    }
+    .audit-code-box {
+      background: #0F172A;
+      color: #38BDF8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      padding: 12px;
+      border-radius: 10px;
+      word-break: break-all;
+      margin-top: 10px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    /* Zoom Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-content {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+      padding: 14px;
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #DC2626;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    /* Teacher Panel */
+    .guru-header {
+      background: linear-gradient(135deg, #312E81, #4338CA);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: #4338CA;
+      color: #FFFFFF;
+      border-color: #4338CA;
+    }
+    .log-entry {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .log-entry .reason { color: #B91C1C; font-weight: 700; }
+    .log-entry .raw { color: #334155; font-style: italic; margin-top: 4px; }
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748B;
+      margin-top: 20px;
+    }
+    @media (max-width: 560px) {
+      .header-card { flex-direction: column; text-align: center; }
+      .header-meta .badge-row { justify-content: center; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Institutional Header -->
+    <header class="header-card">
+      <div class="logo-box" id="schoolLogoBox">
+        <!-- Fallback SVG Emblem (replaced automatically if CONFIG.LOGO_BASE64 is filled) -->
+        <svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg" aria-label="Logo PAI">
+          <circle cx="32" cy="32" r="30" fill="#FFFFFF" opacity="0.16"/>
+          <path d="M32 10 L50 18 V33 C50 45 41 53 32 56 C23 53 14 45 14 33 V18 Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="32" y="39" text-anchor="middle" fill="#1E3A8A" font-family="system-ui, sans-serif" font-size="16" font-weight="900">PAI</text>
+        </svg>
+      </div>
+      <div class="header-meta">
+        <div class="school" id="hdrSchool">PKBM Pelita Aushaf Indonesia</div>
+        <h1>Mode 2: Analisa Pendapat (Bahasa Indonesia)</h1>
+        <div class="badge-row">
+          <span class="pill">📚 Kelas 6 (Paket A)</span>
+          <span class="pill">📖 Bab 1 – Bab 3 (Hal. 70)</span>
+          <span class="pill">🎯 5 Kasus Gambar</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: START / LOGIN -->
+    <section id="viewStart" class="card">
+      <h2 style="font-size:1.15rem; margin-bottom:6px;">Selamat Datang di Tugas Liburan!</h2>
+      <p style="font-size:0.93rem; color:var(--muted);">
+        Amati setiap gambar kasus dengan cermat, lalu tuliskan pendapatmu menggunakan alasan yang jelas dan sopan.
+      </p>
+
+      <div class="rules-box">
+        <h3>📌 Aturan Pengerjaan (Mode 2 — Analisa Pendapat)</h3>
+        <ul>
+          <li>Terdapat <strong>5 kasus gambar</strong> dari materi Bab 1 sampai Bab 3 (halaman 70: Opini dan Fakta).</li>
+          <li>Setiap jawaban minimal <strong>20 kata</strong> dalam kalimat yang jelas dan mudah dipahami.</li>
+          <li>Wajib menyertakan <strong>alasan atau penalaran logis</strong> (contoh: <em>karena, sebaiknya, menurut saya, agar, sehingga</em>) yang sesuai dengan topik gambar.</li>
+          <li>Sistem dilengkapi pemeriksa otomatis: jawaban asal ketik, terlalu pendek, tidak nyambung dengan gambar, atau menyalin jawaban sebelumnya akan ditolak sebelum lanjut ke kasus berikutnya.</li>
+          <li>Setelah 5 kasus selesai, kirimkan laporan hasil pengerjaanmu ke <strong>WhatsApp Guru</strong>.</li>
+        </ul>
+      </div>
+
+      <div id="resumeBanner" class="feedback-box success hidden" style="margin-bottom:14px;">
+        <div id="resumeText"></div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="btn btn-success" id="btnResume">Lanjutkan Pengerjaan</button>
+          <button type="button" class="btn btn-outline" id="btnResetSession">Mulai dari Awal</button>
+        </div>
+      </div>
+
+      <label for="inputNama" class="field-label">Nama Lengkap Siswa</label>
+      <input type="text" id="inputNama" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off" />
+      <div id="startError" class="feedback-box error hidden"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-block" id="btnStart">Mulai Mengerjakan →</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CASE WORKSPACE -->
+    <section id="viewQuiz" class="hidden">
+      <div class="card" style="padding:16px 20px;">
+        <div class="progress-wrap" style="margin-bottom:0;">
+          <div class="progress-top">
+            <span id="lblStudentActive">Siswa: -</span>
+            <span id="lblProgressCount">Kasus 1 dari 5</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width:20%;"></div>
+          </div>
+          <div class="step-dots" id="stepDots"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="case-tags">
+          <span class="tag-bab" id="caseBab"></span>
+          <span class="tag-ref" id="caseRef"></span>
+        </div>
+        <h2 class="case-title" id="caseTitle"></h2>
+
+        <div class="illustration-frame" id="illustrationFrame" title="Klik untuk memperbesar gambar">
+          <span class="zoom-hint">🔍 Ketuk gambar untuk perbesar</span>
+          <div id="caseSvgWrap"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="q-label">Pertanyaan Analisa</div>
+          <p id="caseQuestion"></p>
+          <div class="hint-text" id="caseHint"></div>
+        </div>
+
+        <label for="answerInput" class="field-label">Tuliskan Pendapat &amp; Alasanmu:</label>
+        <textarea id="answerInput" placeholder="Tuliskan pendapatmu dengan kalimat lengkap dan alasan yang jelas (minimal 20 kata)..."></textarea>
+
+        <div class="meter-bar">
+          <span class="word-badge low" id="wordBadge">0 / 20 kata</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Tips: Gunakan kata penalaran seperti <em>karena, sebaiknya, menurut saya</em></span>
+        </div>
+
+        <div id="caseFeedback" class="feedback-box hidden"></div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <button type="button" class="btn btn-outline" id="btnPrev">← Sebelumnya</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Periksa &amp; Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COMPLETION & PROOF -->
+    <section id="viewDone" class="hidden">
+      <div class="card">
+        <div class="proof-banner">
+          <h2>🎉 Tugas Liburan Tuntas!</h2>
+          <p>Semua 5 kasus analisa pendapat telah memenuhi syarat sistem.</p>
+        </div>
+
+        <div class="stats-grid" id="doneStats"></div>
+
+        <h3 style="font-size:1rem; margin-bottom:10px;">Rekap Jawaban Siswa</h3>
+        <div id="doneRecapList"></div>
+
+        <div style="margin-top:14px;">
+          <label class="field-label">Kode Audit Guru (otomatis ikut terkirim ke WhatsApp):</label>
+          <div class="audit-code-box" id="auditCodeDisplay"></div>
+        </div>
+
+        <div id="copyNotice" class="feedback-box success hidden"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-success btn-block" id="btnSendWA">📲 Kirim Laporan ke WhatsApp Guru</button>
+          <button type="button" class="btn btn-outline btn-block" id="btnCopyReport">📋 Salin Teks Laporan &amp; Kode Audit</button>
+          <button type="button" class="btn btn-outline btn-block" id="btnNewStudent">🔄 Kerjakan untuk Siswa Lain</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HIDDEN TEACHER AUDIT PANEL -->
+    <section id="viewGuru" class="hidden">
+      <div class="guru-header">
+        <div>
+          <h2 style="font-size:1.15rem;">🔐 Panel Audit Guru (v5)</h2>
+          <div style="font-size:0.82rem; opacity:0.9;">Bahasa Indonesia Kelas 6 • Mode 2 Analisa Pendapat</div>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnExitGuru" style="padding:8px 14px; font-size:0.85rem;">Keluar Panel</button>
+      </div>
+
+      <div class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="tabDecode">1. Dekoder Kode Audit</button>
+          <button type="button" class="tab-btn" data-tab="tabLocal">2. Riwayat Perangkat Ini</button>
+          <button type="button" class="tab-btn" data-tab="tabTester">3. Uji Filter Jawaban</button>
+          <button type="button" class="tab-btn" data-tab="tabConfig">4. Info Konfigurasi</button>
+        </div>
+
+        <!-- Tab 1: Decoder -->
+        <div id="tabDecode" class="guru-tab">
+          <label class="field-label" for="auditInput">Tempel Pesan WhatsApp Siswa atau Kode <code>PAI-AUDIT:...</code></label>
+          <textarea id="auditInput" style="min-height:110px;" placeholder="Tempel seluruh pesan WA dari siswa atau langsung kode PAI-AUDIT:... di sini"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnDecodeAudit">Analisis Kode Audit</button>
+            <button type="button" class="btn btn-outline" id="btnClearAudit">Bersihkan</button>
+          </div>
+          <div id="decodeResult" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- Tab 2: Local Logs -->
+        <div id="tabLocal" class="guru-tab hidden">
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+            Menampilkan catatan sesi dan percobaan yang ditolak yang tersimpan di browser perangkat ini.
+          </p>
+          <div id="localHistoryWrap"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="btnClearLocalHistory">Hapus Riwayat Lokal</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Live Filter Tester -->
+        <div id="tabTester" class="guru-tab hidden">
+          <label class="field-label" for="testerCaseSelect">Pilih Kasus:</label>
+          <select id="testerCaseSelect" style="margin-bottom:10px;"></select>
+          <label class="field-label" for="testerAnswer">Masukkan contoh jawaban untuk diuji:</label>
+          <textarea id="testerAnswer" style="min-height:100px;" placeholder="Ketik contoh jawaban siswa..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnRunTest">Jalankan Pemeriksa v5</button>
+          </div>
+          <div id="testerResult" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Tab 4: Config Info -->
+        <div id="tabConfig" class="guru-tab hidden">
+          <div id="configSummaryBox" style="font-size:0.9rem; line-height:1.7;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      PKBM Pelita Aushaf Indonesia • Tugas Liburan Bahasa Indonesia Kelas 6 (Mode 2 — v5.0)
+    </div>
+  </div>
+
+  <!-- Zoom Modal -->
+  <div id="zoomModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="btnCloseZoom">✕ Tutup</button>
+      <div id="zoomSvgContainer" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GURU (Opsional: ubah nilai di bawah sesuai kebutuhan sekolah)
+    // =========================================================================
+    const CONFIG = {
+      APP_ID: "K6_BINDO_M2_V5",
+      APP_VERSION: "v5.0",
+      SCHOOL_NAME: "PKBM Pelita Aushaf Indonesia",
+      KELAS: "Kelas 6 (Paket A)",
+      MAPEL: "Bahasa Indonesia",
+      MATERI: "Bab 1 – Bab 3 (s.d. Hal. 70: Opini & Fakta)",
+      MIN_WORDS: 20,
+      GURU_ACCESS_CODE: "aushaf22002266",
+      // Isi nomor WhatsApp guru format internasional tanpa tanda +, misal: "6281234567890"
+      // Jika dikosongkan (""), WhatsApp akan membuka daftar kontak agar siswa memilih kontak guru.
+      WA_GURU: "",
+      // Opsional: URL Google Apps Script Web App jika ingin kirim rekap otomatis ke Google Sheets
+      WEBHOOK_URL: "",
+      // Opsional: tempel data URI Base64 logo sekolah (misal "data:image/png;base64,...")
+      LOGO_BASE64: ""
+    };
+
+    const STORAGE_KEY_SESSION = "pai_k6_bindo_m2_v5_session";
+    const STORAGE_KEY_ARCHIVE = "pai_k6_bindo_m2_v5_archive";
+
+    // Hash-based profanity list (DJB2 hex)
+    const BAD_WORD_HASHES = new Set(["102304ba", "10230d3c", "102bd969", "10595ec0", "106b77c2", "106da9d3", "1070d2cf", "143a60a8", "16a4c19f", "1a8f32d9", "1bc35b1d", "1c95723e", "2411e4ad", "27efd6b6", "3294c3", "432dd2b4", "63b25db", "63b26a1", "65d03ce5", "682f80c", "7c947653", "7c9487f8", "7c948802", "7c953f8c", "7c95b140", "7c96fd0e", "7c9de77d", "7c9e560e", "98deddc", "b885ece", "b886788", "b8899d1", "b88ad43", "c9f171b7", "eeb09e4", "f186a98", "f186b99", "f225de9c", "f23461e", "f23462e", "f27efef", "f2af7b1", "f391f14d", "fa2a398", "fa3b05e", "fcaae72", "fe017e7", "fecae74"]);
+
+    // Reasoning & opinion stance lexicons
+    const REASONING_MARKERS = [
+      "karena", "karna", "krn", "sebab", "disebabkan", "sebaiknya", "seharusnya",
+      "mestinya", "semestinya", "menurut", "menurutku", "agar", "supaya",
+      "akibatnya", "sehingga", "alasan", "alasannya", "jika", "kalau", "apabila",
+      "padahal", "namun", "tetapi", "tapi", "oleh karena", "sebabnya", "jadi",
+      "harus", "wajib", "penting", "supaya", "bermanfaat", "berdampak", "supaya"
+    ];
+
+    const STRONG_STANCE_MARKERS = [
+      "tidak setuju", "kurang setuju", "setuju", "tidak pantas", "pantas",
+      "tidak boleh", "boleh", "salah", "kurang sopan", "tidak sopan",
+      "tidak tepat", "seharusnya", "sebaiknya", "menurut saya", "menurutku",
+      "harus", "wajib", "dilarang", "setuju karena", "tidak setuju karena"
+    ];
+
+    const CASES = [{"id": 1, "bab": "Bab 1: Bangga Menjadi Anak Indonesia", "acuan": "Hal. 3–8 & 18–19 (Aku Anak Indonesia & Sejarah Bahasa Indonesia)", "judul": "Murid Baru di Kelas Enam", "svg": "<svg viewBox=\"0 0 800 460\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ilustrasi Kasus 1: Murid Baru di Kelas Enam\">\n  <defs>\n    <linearGradient id=\"wall1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FFFBEB\"/>\n      <stop offset=\"100%\" stop-color=\"#FEF3C7\"/>\n    </linearGradient>\n    <linearGradient id=\"board1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#1E4635\"/>\n      <stop offset=\"100%\" stop-color=\"#143326\"/>\n    </linearGradient>\n    <filter id=\"shadow1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-opacity=\"0.14\"/>\n    </filter>\n  </defs>\n  <!-- Background Wall & Floor -->\n  <rect width=\"800\" height=\"340\" fill=\"url(#wall1)\"/>\n  <rect y=\"340\" width=\"800\" height=\"120\" fill=\"#E5C9A3\"/>\n  <line x1=\"0\" y1=\"340\" x2=\"800\" y2=\"340\" stroke=\"#C49E72\" stroke-width=\"4\"/>\n\n  <!-- Window Left -->\n  <rect x=\"35\" y=\"45\" width=\"110\" height=\"150\" rx=\"6\" fill=\"#BAE6FD\" stroke=\"#92400E\" stroke-width=\"6\"/>\n  <line x1=\"90\" y1=\"45\" x2=\"90\" y2=\"195\" stroke=\"#92400E\" stroke-width=\"4\"/>\n  <line x1=\"35\" y1=\"120\" x2=\"145\" y2=\"120\" stroke=\"#92400E\" stroke-width=\"4\"/>\n  <circle cx=\"65\" cy=\"78\" r=\"14\" fill=\"#FDE047\"/>\n\n  <!-- Blackboard -->\n  <rect x=\"180\" y=\"38\" width=\"440\" height=\"175\" rx=\"8\" fill=\"url(#board1)\" stroke=\"#92400E\" stroke-width=\"8\" filter=\"url(#shadow1)\"/>\n  <text x=\"400\" y=\"82\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"22\" font-weight=\"800\" letter-spacing=\"1\">KELAS VI — SELAMAT DATANG</text>\n  <line x1=\"250\" y1=\"98\" x2=\"550\" y2=\"98\" stroke=\"#A7F3D0\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n  <text x=\"400\" y=\"132\" text-anchor=\"middle\" fill=\"#D1FAE5\" font-family=\"system-ui, sans-serif\" font-size=\"16\">\"Menjunjung Bahasa Persatuan, Bahasa Indonesia\"</text>\n  <text x=\"400\" y=\"165\" text-anchor=\"middle\" fill=\"#FDE68A\" font-family=\"system-ui, sans-serif\" font-size=\"14\">Perkenalan Murid Baru</text>\n\n  <!-- Indonesian Flag Poster Right -->\n  <g transform=\"translate(660, 48)\" filter=\"url(#shadow1)\">\n    <rect width=\"100\" height=\"72\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#D1D5DB\" stroke-width=\"2\"/>\n    <rect x=\"8\" y=\"8\" width=\"84\" height=\"28\" fill=\"#DC2626\"/>\n    <rect x=\"8\" y=\"36\" width=\"84\" height=\"28\" fill=\"#FFFFFF\" stroke=\"#E5E7EB\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- Teacher (Bu Guru) Left of Front -->\n  <g transform=\"translate(175, 195)\">\n    <!-- Body -->\n    <path d=\"M22,78 C22,60 68,60 68,78 L74,155 L16,155 Z\" fill=\"#D97706\"/>\n    <path d=\"M35,78 L45,105 L55,78\" fill=\"#FEF3C7\"/>\n    <!-- Head & Hair -->\n    <circle cx=\"45\" cy=\"42\" r=\"24\" fill=\"#FDBA74\"/>\n    <path d=\"M20,40 C20,12 70,12 70,40 C66,24 24,24 20,40 Z\" fill=\"#1F2937\"/>\n    <circle cx=\"38\" cy=\"42\" r=\"2.5\" fill=\"#1F2937\"/>\n    <circle cx=\"52\" cy=\"42\" r=\"2.5\" fill=\"#1F2937\"/>\n    <path d=\"M38,52 Q45,58 52,52\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n    <!-- Arm gesturing warmly -->\n    <path d=\"M68,90 Q95,95 105,82\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n    <circle cx=\"108\" cy=\"80\" r=\"6\" fill=\"#FDBA74\"/>\n  </g>\n\n  <!-- New Student (Hana / Murid Baru) standing shyly -->\n  <g transform=\"translate(295, 215)\">\n    <!-- Skirt -->\n    <path d=\"M24,108 L66,108 L74,155 L16,155 Z\" fill=\"#B91C1C\"/>\n    <!-- White Shirt -->\n    <path d=\"M25,65 C25,52 65,52 65,65 L68,110 L22,110 Z\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n    <!-- Red Tie -->\n    <polygon points=\"45,65 40,92 45,98 50,92\" fill=\"#DC2626\"/>\n    <!-- Head & Pigtails -->\n    <circle cx=\"18\" cy=\"38\" r=\"10\" fill=\"#111827\"/>\n    <circle cx=\"72\" cy=\"38\" r=\"10\" fill=\"#111827\"/>\n    <circle cx=\"45\" cy=\"36\" r=\"22\" fill=\"#FED7AA\"/>\n    <path d=\"M23,32 C25,10 65,10 67,32 C58,20 32,20 23,32 Z\" fill=\"#111827\"/>\n    <!-- Shy/nervous face -->\n    <circle cx=\"38\" cy=\"36\" r=\"2.5\" fill=\"#111827\"/>\n    <circle cx=\"52\" cy=\"36\" r=\"2.5\" fill=\"#111827\"/>\n    <ellipse cx=\"32\" cy=\"42\" rx=\"4\" ry=\"2.2\" fill=\"#FDA4AF\" opacity=\"0.8\"/>\n    <ellipse cx=\"58\" cy=\"42\" rx=\"4\" ry=\"2.2\" fill=\"#FDA4AF\" opacity=\"0.8\"/>\n    <path d=\"M40,46 Q45,43 50,46\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <!-- Sweat drop -->\n    <path d=\"M62,22 Q66,28 62,31 Q58,28 62,22 Z\" fill=\"#38BDF8\"/>\n    <!-- Clasped hands -->\n    <circle cx=\"45\" cy=\"96\" r=\"6\" fill=\"#FED7AA\"/>\n  </g>\n\n  <!-- Speech Bubble New Student -->\n  <g filter=\"url(#shadow1)\">\n    <rect x=\"240\" y=\"138\" width=\"235\" height=\"62\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#3B82F6\" stroke-width=\"2.5\"/>\n    <polygon points=\"335,200 345,216 358,200\" fill=\"#FFFFFF\" stroke=\"#3B82F6\" stroke-width=\"2.5\"/>\n    <line x1=\"337\" y1=\"200\" x2=\"356\" y2=\"200\" stroke=\"#FFFFFF\" stroke-width=\"4\"/>\n    <text x=\"357\" y=\"164\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"700\">\"Halo, aku murid baru pindahan.</text>\n    <text x=\"357\" y=\"185\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"700\">Maaf, aku belum lancar bahasa sini...\"</text>\n  </g>\n\n  <!-- Friendly Classmate (Front Desk Right-Center) -->\n  <g transform=\"translate(460, 275)\">\n    <!-- Student -->\n    <circle cx=\"45\" cy=\"34\" r=\"21\" fill=\"#FDBA74\"/>\n    <path d=\"M22,40 C22,10 68,10 68,40 L72,62 L18,62 Z\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"1.5\"/>\n    <circle cx=\"45\" cy=\"34\" r=\"17\" fill=\"#FDBA74\"/>\n    <circle cx=\"39\" cy=\"33\" r=\"2.3\" fill=\"#1F2937\"/>\n    <circle cx=\"51\" cy=\"33\" r=\"2.3\" fill=\"#1F2937\"/>\n    <path d=\"M39,42 Q45,48 51,42\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n    <!-- Uniform & Desk -->\n    <rect x=\"18\" y=\"60\" width=\"54\" height=\"45\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n    <rect x=\"0\" y=\"95\" width=\"115\" height=\"65\" rx=\"6\" fill=\"#B45309\"/>\n    <rect x=\"6\" y=\"102\" width=\"103\" height=\"12\" fill=\"#D97706\"/>\n  </g>\n\n  <!-- Speech Bubble Friendly Classmate -->\n  <g filter=\"url(#shadow1)\">\n    <rect x=\"440\" y=\"218\" width=\"150\" height=\"48\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#10B981\" stroke-width=\"2.2\"/>\n    <polygon points=\"495,266 502,280 512,266\" fill=\"#ECFDF5\" stroke=\"#10B981\" stroke-width=\"2.2\"/>\n    <line x1=\"497\" y1=\"266\" x2=\"510\" y2=\"266\" stroke=\"#ECFDF5\" stroke-width=\"4\"/>\n    <text x=\"515\" y=\"239\" text-anchor=\"middle\" fill=\"#065F46\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\" font-weight=\"700\">\"Tidak apa-apa!</text>\n    <text x=\"515\" y=\"256\" text-anchor=\"middle\" fill=\"#065F46\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\" font-weight=\"700\">Ayo berteman!\"</text>\n  </g>\n\n  <!-- Mocking Boy (Back Right Desk) -->\n  <g transform=\"translate(615, 255)\">\n    <!-- Head & Hair -->\n    <circle cx=\"52\" cy=\"38\" r=\"21\" fill=\"#FDBA74\"/>\n    <path d=\"M31,32 C32,12 72,12 73,32 L66,22 L52,25 L38,20 Z\" fill=\"#1E293B\"/>\n    <!-- Laughing / mocking face -->\n    <path d=\"M40,34 L47,37 L40,40\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.2\"/>\n    <path d=\"M64,34 L57,37 L64,40\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.2\"/>\n    <path d=\"M44,47 Q52,55 60,47 Z\" fill=\"#DC2626\"/>\n    <!-- Uniform & pointing arm -->\n    <rect x=\"26\" y=\"60\" width=\"52\" height=\"50\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"1.5\"/>\n    <path d=\"M30,72 L-10,65\" stroke=\"#FFFFFF\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n    <circle cx=\"-14\" cy=\"64\" r=\"6\" fill=\"#FDBA74\"/>\n    <!-- Desk -->\n    <rect x=\"0\" y=\"105\" width=\"125\" height=\"75\" rx=\"6\" fill=\"#92400E\"/>\n    <rect x=\"6\" y=\"112\" width=\"113\" height=\"12\" fill=\"#B45309\"/>\n  </g>\n\n  <!-- Speech Bubble Mocking Boy -->\n  <g filter=\"url(#shadow1)\">\n    <rect x=\"572\" y=\"148\" width=\"208\" height=\"58\" rx=\"12\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"2.5\"/>\n    <polygon points=\"658,206 665,248 678,206\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"2.5\"/>\n    <line x1=\"660\" y1=\"206\" x2=\"676\" y2=\"206\" stroke=\"#FEF2F2\" stroke-width=\"4\"/>\n    <text x=\"676\" y=\"172\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">\"Hahaha! Logatnya lucu,</text>\n    <text x=\"676\" y=\"192\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">bukan anak sini ya?!\"</text>\n  </g>\n\n  <!-- Bottom Caption Strip -->\n  <rect x=\"20\" y=\"418\" width=\"760\" height=\"32\" rx=\"8\" fill=\"#1E293B\" opacity=\"0.9\"/>\n  <text x=\"400\" y=\"439\" text-anchor=\"middle\" fill=\"#F8FAFC\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">Situasi: Hari pertama murid baru di kelas VI yang berbeda asal daerah dan belum lancar bahasa setempat.</text>\n</svg>", "pertanyaan": "Amati kejadian pada gambar! Menurutmu, apakah sikap menertawakan teman baru yang berbeda asal daerah atau belum lancar berbicara bahasa setempat itu pantas dilakukan? Jelaskan bagaimana seharusnya sikapmu sebagai anak Indonesia, dan mengapa bahasa Indonesia penting digunakan dalam situasi tersebut!", "petunjuk": "Sertakan pendapatmu tentang sikap menertawakan teman baru, tindakan yang sebaiknya dilakukan, serta peran bahasa Indonesia sebagai pemersatu.", "topicKeywords": ["bahasa", "indonesia", "teman", "ramah", "hargai", "menghargai", "pemersatu", "bersatu", "persatuan", "suku", "daerah", "beda", "berbeda", "sopan", "bantu", "membantu", "sambut", "menyambut", "tertawa", "menertawakan", "setara", "egaliter", "pantas", "murid", "baru", "logat", "komunikasi", "bangga"], "minTopicHits": 2, "requireDualCheck": false}, {"id": 2, "bab": "Bab 1: Bangga Menjadi Anak Indonesia", "acuan": "Hal. 21–27 (Surat Resmi & Surat Pribadi / Surel)", "judul": "Surel Izin yang Salah Gaya Bahasa", "svg": "<svg viewBox=\"0 0 800 460\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ilustrasi Kasus 2: Surel Izin yang Tidak Santun\">\n  <defs>\n    <linearGradient id=\"bg2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#EFF6FF\"/>\n      <stop offset=\"100%\" stop-color=\"#DBEAFE\"/>\n    </linearGradient>\n    <filter id=\"shadow2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"6\" stdDeviation=\"6\" flood-opacity=\"0.14\"/>\n    </filter>\n  </defs>\n  <rect width=\"800\" height=\"460\" fill=\"url(#bg2)\"/>\n\n  <!-- Decorative circles -->\n  <circle cx=\"70\" cy=\"70\" r=\"90\" fill=\"#BFDBFE\" opacity=\"0.45\"/>\n  <circle cx=\"740\" cy=\"400\" r=\"110\" fill=\"#93C5FD\" opacity=\"0.35\"/>\n\n  <!-- Laptop / Email Window Frame -->\n  <g transform=\"translate(85, 28)\" filter=\"url(#shadow2)\">\n    <rect width=\"630\" height=\"378\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#94A3B8\" stroke-width=\"2\"/>\n    <!-- Top Window Bar -->\n    <rect width=\"630\" height=\"44\" rx=\"16\" fill=\"#1E3A8A\"/>\n    <rect y=\"28\" width=\"630\" height=\"16\" fill=\"#1E3A8A\"/>\n    <circle cx=\"26\" cy=\"22\" r=\"6.5\" fill=\"#EF4444\"/>\n    <circle cx=\"48\" cy=\"22\" r=\"6.5\" fill=\"#F59E0B\"/>\n    <circle cx=\"70\" cy=\"22\" r=\"6.5\" fill=\"#10B981\"/>\n    <text x=\"315\" y=\"27\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"15\" font-weight=\"700\">BOBA MAIL — Pesan Baru (Surel ke Guru)</text>\n\n    <!-- Header Fields -->\n    <g font-family=\"system-ui, sans-serif\" font-size=\"14.5\">\n      <text x=\"26\" y=\"76\" fill=\"#64748B\" font-weight=\"700\">Dari</text>\n      <text x=\"112\" y=\"76\" fill=\"#0F172A\">siswa.keren99@bobamail.com</text>\n      <line x1=\"22\" y1=\"90\" x2=\"608\" y2=\"90\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n\n      <text x=\"26\" y=\"116\" fill=\"#64748B\" font-weight=\"700\">Kepada</text>\n      <rect x=\"108\" y=\"98\" width=\"235\" height=\"26\" rx=\"13\" fill=\"#DBEAFE\"/>\n      <text x=\"122\" y=\"116\" fill=\"#1E40AF\" font-weight=\"600\">ibu.pertiwi.guru@sekolah.id</text>\n      <line x1=\"22\" y1=\"132\" x2=\"608\" y2=\"132\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n\n      <text x=\"26\" y=\"158\" fill=\"#64748B\" font-weight=\"700\">Subjek</text>\n      <rect x=\"108\" y=\"140\" width=\"128\" height=\"26\" rx=\"6\" fill=\"#FEE2E2\" stroke=\"#F87171\" stroke-width=\"1.2\"/>\n      <text x=\"120\" y=\"158\" fill=\"#B91C1C\" font-weight=\"800\">Izin bolos !!!</text>\n      <line x1=\"22\" y1=\"175\" x2=\"608\" y2=\"175\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n    </g>\n\n    <!-- Email Body -->\n    <rect x=\"24\" y=\"190\" width=\"582\" height=\"128\" rx=\"10\" fill=\"#FFFBEB\" stroke=\"#FDE68A\" stroke-width=\"1.8\"/>\n    <text x=\"42\" y=\"222\" fill=\"#1E293B\" font-family=\"system-ui, sans-serif\" font-size=\"17\" font-weight=\"700\">Woy Bu,</text>\n    <text x=\"42\" y=\"252\" fill=\"#1E293B\" font-family=\"system-ui, sans-serif\" font-size=\"16\">hari ini aku ga masuk ya lagi flu. Pokoknya izinin aja deh,</text>\n    <text x=\"42\" y=\"278\" fill=\"#1E293B\" font-family=\"system-ui, sans-serif\" font-size=\"16\">ntar tugasnya nyusul kapan-kapan.</text>\n    <text x=\"42\" y=\"306\" fill=\"#1E293B\" font-family=\"system-ui, sans-serif\" font-size=\"16\" font-weight=\"700\">Makasih, bye! ✌️😎</text>\n\n    <!-- Missing Name Warning Badge -->\n    <rect x=\"372\" y=\"286\" width=\"222\" height=\"24\" rx=\"6\" fill=\"#FEF2F2\" stroke=\"#FCA5A5\"/>\n    <text x=\"483\" y=\"302\" text-anchor=\"middle\" fill=\"#B91C1C\" font-family=\"system-ui, sans-serif\" font-size=\"11.5\" font-weight=\"700\">(!) Tanpa nama lengkap &amp; kelas</text>\n\n    <!-- Bottom Action Bar -->\n    <rect x=\"24\" y=\"330\" width=\"115\" height=\"34\" rx=\"8\" fill=\"#2563EB\"/>\n    <text x=\"81\" y=\"352\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"14\" font-weight=\"700\">KIRIM ➤</text>\n    <text x=\"155\" y=\"352\" fill=\"#64748B\" font-family=\"system-ui, sans-serif\" font-size=\"13\">Lampiran: (tidak ada)</text>\n  </g>\n\n  <!-- Teacher Reaction Bubble Top Right -->\n  <g transform=\"translate(650, 95)\" filter=\"url(#shadow2)\">\n    <circle cx=\"62\" cy=\"56\" r=\"46\" fill=\"#FFFFFF\" stroke=\"#EF4444\" stroke-width=\"3\"/>\n    <circle cx=\"62\" cy=\"48\" r=\"22\" fill=\"#FDBA74\"/>\n    <path d=\"M40,44 C42,20 82,20 84,44 C76,30 48,30 40,44 Z\" fill=\"#1F2937\"/>\n    <!-- Shocked/confused teacher -->\n    <circle cx=\"54\" cy=\"47\" r=\"2.5\" fill=\"#1F2937\"/>\n    <circle cx=\"70\" cy=\"47\" r=\"2.5\" fill=\"#1F2937\"/>\n    <ellipse cx=\"62\" cy=\"58\" rx=\"4.5\" ry=\"5.5\" fill=\"#9A3412\"/>\n    <text x=\"62\" y=\"92\" text-anchor=\"middle\" fill=\"#B91C1C\" font-family=\"system-ui, sans-serif\" font-size=\"12\" font-weight=\"800\">\"Siapa ini?!\"</text>\n  </g>\n\n  <!-- Bottom Caption Strip -->\n  <rect x=\"20\" y=\"418\" width=\"760\" height=\"32\" rx=\"8\" fill=\"#1E293B\" opacity=\"0.9\"/>\n  <text x=\"400\" y=\"439\" text-anchor=\"middle\" fill=\"#F8FAFC\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">Situasi: Contoh surel izin tidak masuk sekolah yang dikirim seorang murid kelas VI kepada wali kelasnya.</text>\n</svg>", "pertanyaan": "Cermati isi surel yang dikirim murid kepada gurunya pada gambar! Menurut pendapatmu, apa saja kesalahan yang ada dalam surel tersebut? Bagaimana seharusnya cara menulis surat atau surel kepada guru atau orang yang lebih tua, dan mengapa hal itu penting?", "petunjuk": "Sebutkan kesalahan pada surel (sapaan, subjek, gaya bahasa, identitas) dan jelaskan bagaimana penulisan surel yang santun kepada guru.", "topicKeywords": ["surat", "surel", "email", "sopan", "santun", "baku", "guru", "salam", "pembuka", "penutup", "bahasa", "hormat", "resmi", "pribadi", "sapaan", "nama", "identitas", "kasar", "santai", "izin", "subjek", "bolos", "tua", "format", "etika"], "minTopicHits": 2, "requireDualCheck": false}, {"id": 3, "bab": "Bab 2: Musisi Indonesia di Pentas Dunia", "acuan": "Hal. 36–44 (Diplomasi Budaya & Panggung Dunia Eko Supriyanto)", "judul": "Anak Laki-Laki Menari di Sanggar Seni", "svg": "<svg viewBox=\"0 0 800 460\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ilustrasi Kasus 3: Anak Laki-Laki Menari di Sanggar Seni\">\n  <defs>\n    <linearGradient id=\"studioWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FDF2F8\"/>\n      <stop offset=\"100%\" stop-color=\"#FCE7F3\"/>\n    </linearGradient>\n    <linearGradient id=\"woodFloor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#D97706\"/>\n      <stop offset=\"100%\" stop-color=\"#B45309\"/>\n    </linearGradient>\n    <filter id=\"shadow3\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-opacity=\"0.15\"/>\n    </filter>\n  </defs>\n\n  <!-- Studio Background -->\n  <rect width=\"800\" height=\"325\" fill=\"url(#studioWall)\"/>\n  <rect y=\"325\" width=\"800\" height=\"135\" fill=\"url(#woodFloor)\"/>\n  <!-- Floor planks -->\n  <line x1=\"0\" y1=\"355\" x2=\"800\" y2=\"355\" stroke=\"#92400E\" stroke-width=\"1.5\" opacity=\"0.5\"/>\n  <line x1=\"0\" y1=\"388\" x2=\"800\" y2=\"388\" stroke=\"#92400E\" stroke-width=\"1.5\" opacity=\"0.5\"/>\n\n  <!-- Banner Sanggar Tari -->\n  <g transform=\"translate(150, 26)\" filter=\"url(#shadow3)\">\n    <rect width=\"500\" height=\"58\" rx=\"10\" fill=\"#7C2D12\" stroke=\"#F59E0B\" stroke-width=\"3.5\"/>\n    <text x=\"250\" y=\"31\" text-anchor=\"middle\" fill=\"#FEF3C7\" font-family=\"system-ui, sans-serif\" font-size=\"20\" font-weight=\"800\" letter-spacing=\"1\">SANGGAR TARI NUSANTARA</text>\n    <text x=\"250\" y=\"49\" text-anchor=\"middle\" fill=\"#FDE68A\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\">Melestarikan Tari Tradisional &amp; Kontemporer Indonesia</text>\n  </g>\n\n  <!-- Studio Mirror Left/Center -->\n  <rect x=\"65\" y=\"102\" width=\"380\" height=\"205\" rx=\"8\" fill=\"#E0F2FE\" stroke=\"#92400E\" stroke-width=\"6\"/>\n  <line x1=\"95\" y1=\"120\" x2=\"155\" y2=\"180\" stroke=\"#FFFFFF\" stroke-width=\"5\" opacity=\"0.7\" stroke-linecap=\"round\"/>\n  <line x1=\"125\" y1=\"120\" x2=\"165\" y2=\"160\" stroke=\"#FFFFFF\" stroke-width=\"3\" opacity=\"0.6\" stroke-linecap=\"round\"/>\n\n  <!-- Boy Dancer Performing Confidently (Center-Left) -->\n  <g transform=\"translate(195, 145)\">\n    <!-- Shadow on floor -->\n    <ellipse cx=\"62\" cy=\"212\" rx=\"54\" ry=\"12\" fill=\"#78350F\" opacity=\"0.35\"/>\n    <!-- Legs in strong silat/dance stance -->\n    <path d=\"M46,142 L24,185 L28,208\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <path d=\"M76,142 L98,185 L94,208\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <!-- Batik Kain / Sampur -->\n    <polygon points=\"34,118 90,118 100,162 24,162\" fill=\"#991B1B\" stroke=\"#F59E0B\" stroke-width=\"2.5\"/>\n    <line x1=\"34\" y1=\"138\" x2=\"90\" y2=\"138\" stroke=\"#FDE047\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n    <!-- Flowing Sampur Scarf -->\n    <path d=\"M36,120 Q-15,135 -28,170\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <path d=\"M88,120 Q132,108 148,136\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <!-- Traditional Shirt -->\n    <path d=\"M36,68 C36,54 88,54 88,68 L88,122 L36,122 Z\" fill=\"#1D4ED8\"/>\n    <path d=\"M52,60 L62,84 L72,60\" fill=\"#F59E0B\"/>\n    <!-- Expressive Dance Arms -->\n    <path d=\"M38,76 Q5,62 -8,32\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n    <circle cx=\"-10\" cy=\"28\" r=\"7\" fill=\"#FDBA74\"/>\n    <path d=\"M86,76 Q125,82 142,56\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n    <circle cx=\"145\" cy=\"52\" r=\"7\" fill=\"#FDBA74\"/>\n    <!-- Head & Udeng/Headband -->\n    <circle cx=\"62\" cy=\"36\" r=\"22\" fill=\"#FDBA74\"/>\n    <path d=\"M40,28 C42,8 82,8 84,28 Z\" fill=\"#1F2937\"/>\n    <rect x=\"39\" y=\"21\" width=\"46\" height=\"9\" rx=\"4\" fill=\"#DC2626\"/>\n    <!-- Confident smile -->\n    <circle cx=\"55\" cy=\"36\" r=\"2.5\" fill=\"#1F2937\"/>\n    <circle cx=\"69\" cy=\"36\" r=\"2.5\" fill=\"#1F2937\"/>\n    <path d=\"M54,45 Q62,51 70,45\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Two Mocking Kids on the Right -->\n  <g transform=\"translate(525, 220)\">\n    <!-- Kid 1 -->\n    <circle cx=\"45\" cy=\"36\" r=\"20\" fill=\"#FDBA74\"/>\n    <path d=\"M25,30 C28,12 64,12 65,30 Z\" fill=\"#1E293B\"/>\n    <circle cx=\"38\" cy=\"35\" r=\"2.2\" fill=\"#1E293B\"/>\n    <circle cx=\"50\" cy=\"35\" r=\"2.2\" fill=\"#1E293B\"/>\n    <path d=\"M38,44 Q45,48 52,43\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2\"/>\n    <rect x=\"24\" y=\"56\" width=\"42\" height=\"58\" rx=\"10\" fill=\"#16A34A\"/>\n    <rect x=\"28\" y=\"114\" width=\"14\" height=\"45\" rx=\"4\" fill=\"#334155\"/>\n    <rect x=\"48\" y=\"114\" width=\"14\" height=\"45\" rx=\"4\" fill=\"#334155\"/>\n    <!-- Pointing arm -->\n    <path d=\"M26,72 L-14,62\" stroke=\"#16A34A\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n    <circle cx=\"-18\" cy=\"61\" r=\"6\" fill=\"#FDBA74\"/>\n\n    <!-- Kid 2 whispering/giggling -->\n    <g transform=\"translate(92, 6)\">\n      <circle cx=\"45\" cy=\"36\" r=\"20\" fill=\"#FED7AA\"/>\n      <path d=\"M25,30 C28,12 64,12 65,30 Z\" fill=\"#374151\"/>\n      <circle cx=\"39\" cy=\"35\" r=\"2.2\" fill=\"#1E293B\"/>\n      <circle cx=\"51\" cy=\"35\" r=\"2.2\" fill=\"#1E293B\"/>\n      <path d=\"M40,45 Q45,49 50,45\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2\"/>\n      <rect x=\"24\" y=\"56\" width=\"42\" height=\"56\" rx=\"10\" fill=\"#EA580C\"/>\n      <rect x=\"28\" y=\"112\" width=\"14\" height=\"42\" rx=\"4\" fill=\"#1E293B\"/>\n      <rect x=\"48\" y=\"112\" width=\"14\" height=\"42\" rx=\"4\" fill=\"#1E293B\"/>\n    </g>\n  </g>\n\n  <!-- Mocking Speech Bubble -->\n  <g filter=\"url(#shadow3)\">\n    <rect x=\"492\" y=\"112\" width=\"275\" height=\"72\" rx=\"14\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"2.5\"/>\n    <polygon points=\"590,184 580,214 610,184\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"2.5\"/>\n    <line x1=\"592\" y1=\"184\" x2=\"608\" y2=\"184\" stroke=\"#FEF2F2\" stroke-width=\"4\"/>\n    <text x=\"630\" y=\"138\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"800\">\"Ih, masa anak laki-laki menari?</text>\n    <text x=\"630\" y=\"158\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"800\">Menari itu kan cuma buat</text>\n    <text x=\"630\" y=\"176\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"800\">anak perempuan!\"</text>\n  </g>\n\n  <!-- Bottom Caption Strip -->\n  <rect x=\"20\" y=\"418\" width=\"760\" height=\"32\" rx=\"8\" fill=\"#1E293B\" opacity=\"0.9\"/>\n  <text x=\"400\" y=\"439\" text-anchor=\"middle\" fill=\"#F8FAFC\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">Situasi: Seorang anak laki-laki berlatih tari tradisional di sanggar seni sambil diejek oleh dua anak lain.</text>\n</svg>", "pertanyaan": "Setujukah kamu dengan ejekan dua anak pada gambar yang menganggap menari hanya cocok untuk perempuan? Jelaskan alasanmu! Menurutmu, mengapa kesenian tradisional Indonesia perlu terus kita pelajari dan kenalkan ke dunia?", "petunjuk": "Nyatakan apakah kamu setuju/tidak setuju beserta alasannya, lalu jelaskan pentingnya melestarikan dan mengenalkan seni budaya Indonesia ke dunia.", "topicKeywords": ["tari", "menari", "penari", "budaya", "seni", "kesenian", "laki", "perempuan", "bakat", "diplomasi", "tradisional", "tradisi", "kontemporer", "lestari", "melestarikan", "dunia", "bangga", "indonesia", "ejek", "mengejek", "sanggar", "kreatif", "eko", "punah", "warisan", "karya", "hobi", "prestasi"], "minTopicHits": 2, "requireDualCheck": false}, {"id": 4, "bab": "Bab 2: Musisi Indonesia di Pentas Dunia", "acuan": "Hal. 47–49 (Wawancara untuk Menggali Informasi)", "judul": "Adab Saat Mewawancarai Narasumber", "svg": "<svg viewBox=\"0 0 800 460\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ilustrasi Kasus 4: Adab Saat Mewawancarai Narasumber\">\n  <defs>\n    <linearGradient id=\"bg4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#F0FDF4\"/>\n      <stop offset=\"100%\" stop-color=\"#DCFCE7\"/>\n    </linearGradient>\n    <filter id=\"shadow4\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-opacity=\"0.14\"/>\n    </filter>\n  </defs>\n\n  <!-- Room Background -->\n  <rect width=\"800\" height=\"330\" fill=\"url(#bg4)\"/>\n  <rect y=\"330\" width=\"800\" height=\"130\" fill=\"#D6C4A8\"/>\n\n  <!-- Wall Shelf with Traditional Instruments (Angklung & Suling) -->\n  <g transform=\"translate(65, 38)\" filter=\"url(#shadow4)\">\n    <rect width=\"260\" height=\"90\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#92400E\" stroke-width=\"3\"/>\n    <text x=\"130\" y=\"24\" text-anchor=\"middle\" fill=\"#78350F\" font-family=\"system-ui, sans-serif\" font-size=\"12.5\" font-weight=\"800\">BENGKEL ALAT MUSIK TRADISIONAL</text>\n    <!-- Mini Angklung -->\n    <g transform=\"translate(45, 34)\">\n      <line x1=\"0\" y1=\"45\" x2=\"48\" y2=\"45\" stroke=\"#92400E\" stroke-width=\"4\"/>\n      <rect x=\"8\" y=\"8\" width=\"7\" height=\"37\" rx=\"2\" fill=\"#D97706\"/>\n      <rect x=\"20\" y=\"14\" width=\"7\" height=\"31\" rx=\"2\" fill=\"#B45309\"/>\n      <rect x=\"32\" y=\"20\" width=\"7\" height=\"25\" rx=\"2\" fill=\"#D97706\"/>\n    </g>\n    <!-- Mini Kendang -->\n    <g transform=\"translate(135, 42)\">\n      <ellipse cx=\"32\" cy=\"20\" rx=\"30\" ry=\"14\" fill=\"#78350F\"/>\n      <ellipse cx=\"6\" cy=\"20\" rx=\"5\" ry=\"11\" fill=\"#FDE68A\"/>\n      <ellipse cx=\"58\" cy=\"20\" rx=\"5\" ry=\"11\" fill=\"#FDE68A\"/>\n      <line x1=\"12\" y1=\"10\" x2=\"52\" y2=\"30\" stroke=\"#FDE68A\" stroke-width=\"1.5\"/>\n      <line x1=\"12\" y1=\"30\" x2=\"52\" y2=\"10\" stroke=\"#FDE68A\" stroke-width=\"1.5\"/>\n    </g>\n  </g>\n\n  <!-- Table in Center -->\n  <rect x=\"210\" y=\"290\" width=\"380\" height=\"22\" rx=\"6\" fill=\"#78350F\" filter=\"url(#shadow4)\"/>\n  <rect x=\"235\" y=\"312\" width=\"18\" height=\"95\" fill=\"#78350F\"/>\n  <rect x=\"547\" y=\"312\" width=\"18\" height=\"95\" fill=\"#78350F\"/>\n\n  <!-- Closed Notebook & Pen untouched on Table -->\n  <g transform=\"translate(430, 272)\">\n    <rect width=\"74\" height=\"18\" rx=\"3\" fill=\"#2563EB\" stroke=\"#1E3A8A\" stroke-width=\"1.5\"/>\n    <text x=\"37\" y=\"13\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"9\" font-weight=\"700\">BUKU CATATAN</text>\n    <line x1=\"82\" y1=\"15\" x2=\"122\" y2=\"8\" stroke=\"#DC2626\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Elderly Craftsman (Narasumber) on Left -->\n  <g transform=\"translate(135, 178)\">\n    <!-- Chair -->\n    <rect x=\"0\" y=\"95\" width=\"76\" height=\"125\" rx=\"6\" fill=\"#92400E\"/>\n    <!-- Body (Batik Shirt) -->\n    <path d=\"M22,68 C22,52 84,52 84,68 L88,132 L18,132 Z\" fill=\"#7C2D12\"/>\n    <circle cx=\"40\" cy=\"85\" r=\"4\" fill=\"#FDE68A\" opacity=\"0.6\"/>\n    <circle cx=\"64\" cy=\"95\" r=\"4\" fill=\"#FDE68A\" opacity=\"0.6\"/>\n    <circle cx=\"48\" cy=\"112\" r=\"4\" fill=\"#FDE68A\" opacity=\"0.6\"/>\n    <!-- Head & Peci / Grey Hair -->\n    <circle cx=\"53\" cy=\"36\" r=\"24\" fill=\"#FDBA74\"/>\n    <path d=\"M30,26 C30,10 76,10 76,26 Z\" fill=\"#111827\"/>\n    <!-- White mustache & warm talking face -->\n    <circle cx=\"46\" cy=\"35\" r=\"2.4\" fill=\"#1F2937\"/>\n    <circle cx=\"62\" cy=\"35\" r=\"2.4\" fill=\"#1F2937\"/>\n    <path d=\"M44,46 Q54,42 64,46\" fill=\"none\" stroke=\"#E2E8F0\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <ellipse cx=\"54\" cy=\"51\" rx=\"5\" ry=\"3.5\" fill=\"#9A3412\"/>\n    <!-- Expressive explaining hand -->\n    <path d=\"M84,88 Q115,82 128,70\" fill=\"none\" stroke=\"#7C2D12\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n    <circle cx=\"132\" cy=\"68\" r=\"7\" fill=\"#FDBA74\"/>\n  </g>\n\n  <!-- Speech Bubble Craftsman -->\n  <g filter=\"url(#shadow4)\">\n    <rect x=\"268\" y=\"138\" width=\"232\" height=\"66\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#16A34A\" stroke-width=\"2.5\"/>\n    <polygon points=\"278,194 238,215 292,204\" fill=\"#FFFFFF\" stroke=\"#16A34A\" stroke-width=\"2.5\"/>\n    <line x1=\"278\" y1=\"196\" x2=\"290\" y2=\"203\" stroke=\"#FFFFFF\" stroke-width=\"5\"/>\n    <text x=\"384\" y=\"162\" text-anchor=\"middle\" fill=\"#14532D\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\">\"Nah, Nak, sejarah alat musik</text>\n    <text x=\"384\" y=\"180\" text-anchor=\"middle\" fill=\"#14532D\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"700\">ini bermula sejak zaman...\"</text>\n  </g>\n\n  <!-- Distracted Student Interviewer on Right -->\n  <g transform=\"translate(560, 185)\">\n    <!-- Chair -->\n    <rect x=\"42\" y=\"90\" width=\"76\" height=\"125\" rx=\"6\" fill=\"#92400E\"/>\n    <!-- Slouching Body -->\n    <path d=\"M26,72 C26,56 84,56 84,72 L96,132 L22,132 Z\" fill=\"#FFFFFF\" stroke=\"#94A3B8\" stroke-width=\"1.5\"/>\n    <!-- Head looking DOWN at phone -->\n    <circle cx=\"48\" cy=\"40\" r=\"22\" fill=\"#FDBA74\"/>\n    <path d=\"M27,32 C30,12 68,12 70,34 L62,24 L42,24 Z\" fill=\"#1E293B\"/>\n    <circle cx=\"38\" cy=\"43\" r=\"2.2\" fill=\"#1E293B\"/>\n    <circle cx=\"48\" cy=\"45\" r=\"2.2\" fill=\"#1E293B\"/>\n    <line x1=\"38\" y1=\"53\" x2=\"48\" y2=\"53\" stroke=\"#9A3412\" stroke-width=\"2\"/>\n    <!-- Arms holding smartphone -->\n    <path d=\"M32,84 L8,100\" stroke=\"#FFFFFF\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n    <rect x=\"-12\" y=\"84\" width=\"22\" height=\"36\" rx=\"4\" fill=\"#0F172A\" stroke=\"#38BDF8\" stroke-width=\"2\"/>\n    <text x=\"-1\" y=\"106\" text-anchor=\"middle\" fill=\"#38BDF8\" font-family=\"system-ui, sans-serif\" font-size=\"9\" font-weight=\"800\">GAME</text>\n    <!-- Red hand waving dismissively -->\n    <text x=\"-20\" y=\"75\" fill=\"#DC2626\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"800\">📱 Asyik main HP</text>\n  </g>\n\n  <!-- Speech Bubble Rude Student -->\n  <g filter=\"url(#shadow4)\">\n    <rect x=\"524\" y=\"54\" width=\"246\" height=\"74\" rx=\"14\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"2.5\"/>\n    <polygon points=\"622,128 614,178 640,128\" fill=\"#FEF2F2\" stroke=\"#EF4444\" stroke-width=\"2.5\"/>\n    <line x1=\"624\" y1=\"128\" x2=\"638\" y2=\"128\" stroke=\"#FEF2F2\" stroke-width=\"4\"/>\n    <text x=\"647\" y=\"79\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">\"Eh bentar Kek, jangan kepanjangan!</text>\n    <text x=\"647\" y=\"98\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">Langsung intinya aja deh, aku lagi</text>\n    <text x=\"647\" y=\"116\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">seru main HP nih...\"</text>\n  </g>\n\n  <!-- Bottom Caption Strip -->\n  <rect x=\"20\" y=\"418\" width=\"760\" height=\"32\" rx=\"8\" fill=\"#1E293B\" opacity=\"0.9\"/>\n  <text x=\"400\" y=\"439\" text-anchor=\"middle\" fill=\"#F8FAFC\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">Situasi: Siswa sedang mewawancarai pengrajin alat musik tradisional sambil bermain ponsel dan memotong pembicaraan.</text>\n</svg>", "pertanyaan": "Perhatikan cara siswa tersebut mewawancarai narasumber! Menurut analisamu, kesalahan adab apa saja yang dilakukannya? Jelaskan bagaimana sikap dan persiapan yang benar saat melakukan wawancara agar narasumber merasa dihargai!", "petunjuk": "Identifikasi kesalahan pewawancara pada gambar (main HP, tidak mencatat, memotong pembicaraan) dan jelaskan adab wawancara yang baik.", "topicKeywords": ["wawancara", "pewawancara", "narasumber", "sopan", "santun", "adab", "dengar", "mendengarkan", "simak", "menyimak", "catat", "mencatat", "ponsel", "hp", "handphone", "pertanyaan", "izin", "terima kasih", "hargai", "menghargai", "fokus", "informasi", "potong", "memotong", "kakek", "perhatikan"], "minTopicHits": 2, "requireDualCheck": false}, {"id": 5, "bab": "Bab 3: Taman Nasional dan Situs Warisan Dunia", "acuan": "Hal. 64–70 (Tanjung Puting & Opini atau Fakta?)", "judul": "Swafoto dengan Orang Utan — Fakta atau Opini?", "svg": "<svg viewBox=\"0 0 800 500\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Ilustrasi Kasus 5: Swafoto dengan Orang Utan dan Fakta vs Opini\">\n  <defs>\n    <linearGradient id=\"sky5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#BAE6FD\"/>\n      <stop offset=\"100%\" stop-color=\"#E0F2FE\"/>\n    </linearGradient>\n    <linearGradient id=\"forest5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#15803D\"/>\n      <stop offset=\"100%\" stop-color=\"#166534\"/>\n    </linearGradient>\n    <filter id=\"shadow5\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"3\" flood-opacity=\"0.16\"/>\n    </filter>\n  </defs>\n\n  <!-- Jungle Sky & Foliage -->\n  <rect width=\"800\" height=\"330\" fill=\"url(#sky5)\"/>\n  <circle cx=\"90\" cy=\"110\" r=\"85\" fill=\"#22C55E\" opacity=\"0.55\"/>\n  <circle cx=\"230\" cy=\"95\" r=\"100\" fill=\"#16A34A\" opacity=\"0.6\"/>\n  <circle cx=\"420\" cy=\"85\" r=\"110\" fill=\"#15803D\" opacity=\"0.55\"/>\n  <circle cx=\"620\" cy=\"100\" r=\"105\" fill=\"#16A34A\" opacity=\"0.6\"/>\n  <circle cx=\"755\" cy=\"115\" r=\"85\" fill=\"#22C55E\" opacity=\"0.55\"/>\n\n  <!-- Forest Ground & Boardwalk -->\n  <rect y=\"220\" width=\"800\" height=\"120\" fill=\"url(#forest5)\"/>\n  <polygon points=\"0,335 800,335 800,290 0,290\" fill=\"#A16207\"/>\n  <line x1=\"0\" y1=\"290\" x2=\"800\" y2=\"290\" stroke=\"#713F12\" stroke-width=\"4\"/>\n\n  <!-- Tree Trunk Left -->\n  <rect x=\"52\" y=\"40\" width=\"52\" height=\"255\" rx=\"8\" fill=\"#78350F\"/>\n  <path d=\"M100,130 Q180,100 260,125\" fill=\"none\" stroke=\"#78350F\" stroke-width=\"18\" stroke-linecap=\"round\"/>\n\n  <!-- Orang Utan sitting on log/ground near tree -->\n  <g transform=\"translate(115, 165)\">\n    <!-- Furry Body -->\n    <ellipse cx=\"64\" cy=\"86\" rx=\"46\" ry=\"42\" fill=\"#C2410C\"/>\n    <!-- Long Arms -->\n    <path d=\"M26,75 Q8,108 20,128\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"18\" stroke-linecap=\"round\"/>\n    <path d=\"M102,75 Q122,102 110,126\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"18\" stroke-linecap=\"round\"/>\n    <!-- Head & Cheek Pads -->\n    <ellipse cx=\"64\" cy=\"40\" rx=\"34\" ry=\"30\" fill=\"#9A3412\"/>\n    <ellipse cx=\"64\" cy=\"44\" rx=\"22\" ry=\"20\" fill=\"#7C2D12\"/>\n    <!-- Eyes & Mouth -->\n    <circle cx=\"55\" cy=\"38\" r=\"3\" fill=\"#0F172A\"/>\n    <circle cx=\"73\" cy=\"38\" r=\"3\" fill=\"#0F172A\"/>\n    <ellipse cx=\"64\" cy=\"52\" rx=\"11\" ry=\"7\" fill=\"#B45309\"/>\n    <path d=\"M58,53 Q64,57 70,53\" fill=\"none\" stroke=\"#451A03\" stroke-width=\"2\"/>\n  </g>\n\n  <!-- Big Warning Sign in Center -->\n  <g transform=\"translate(292, 58)\" filter=\"url(#shadow5)\">\n    <rect x=\"98\" y=\"130\" width=\"14\" height=\"110\" fill=\"#57534E\"/>\n    <rect width=\"212\" height=\"134\" rx=\"10\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"5\"/>\n    <rect x=\"8\" y=\"8\" width=\"196\" height=\"32\" rx=\"5\" fill=\"#DC2626\"/>\n    <text x=\"106\" y=\"29\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"14\" font-weight=\"800\">⚠️ DILARANG MENDEKAT</text>\n    <text x=\"106\" y=\"64\" text-anchor=\"middle\" fill=\"#991B1B\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"800\">&amp; DILARANG SWAFOTO!</text>\n    <text x=\"106\" y=\"88\" text-anchor=\"middle\" fill=\"#1E293B\" font-family=\"system-ui, sans-serif\" font-size=\"11.5\" font-weight=\"600\">Taman Nasional Tanjung Puting</text>\n    <text x=\"106\" y=\"106\" text-anchor=\"middle\" fill=\"#1E293B\" font-family=\"system-ui, sans-serif\" font-size=\"11.5\" font-weight=\"600\">adalah habitat asli orang utan,</text>\n    <text x=\"106\" y=\"122\" text-anchor=\"middle\" fill=\"#B91C1C\" font-family=\"system-ui, sans-serif\" font-size=\"11.5\" font-weight=\"800\">BUKAN kebun binatang!</text>\n  </g>\n\n  <!-- Tourist Leaning Too Close Taking Selfie & Offering Snack -->\n  <g transform=\"translate(530, 128)\">\n    <!-- Legs -->\n    <rect x=\"65\" y=\"126\" width=\"16\" height=\"58\" rx=\"6\" fill=\"#1E3A8A\"/>\n    <rect x=\"92\" y=\"126\" width=\"16\" height=\"58\" rx=\"6\" fill=\"#1E3A8A\"/>\n    <!-- Body leaning left -->\n    <path d=\"M52,65 C52,50 110,50 110,65 L112,130 L50,130 Z\" fill=\"#F59E0B\"/>\n    <!-- Head & Cap -->\n    <circle cx=\"76\" cy=\"36\" r=\"22\" fill=\"#FDBA74\"/>\n    <path d=\"M52,28 C54,10 98,10 100,28 Z\" fill=\"#2563EB\"/>\n    <rect x=\"42\" y=\"24\" width=\"32\" height=\"6\" rx=\"3\" fill=\"#1D4ED8\"/>\n    <circle cx=\"67\" cy=\"36\" r=\"2.4\" fill=\"#1F2937\"/>\n    <circle cx=\"80\" cy=\"36\" r=\"2.4\" fill=\"#1F2937\"/>\n    <path d=\"M67,46 Q74,52 81,46\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"2.2\"/>\n    <!-- Arm extending phone for selfie -->\n    <path d=\"M54,78 L-10,56\" stroke=\"#F59E0B\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n    <rect x=\"-24\" y=\"34\" width=\"18\" height=\"30\" rx=\"3\" fill=\"#0F172A\" stroke=\"#FACC15\" stroke-width=\"2\"/>\n    <text x=\"-15\" y=\"26\" text-anchor=\"middle\" fill=\"#FEF08A\" font-family=\"system-ui, sans-serif\" font-size=\"11\" font-weight=\"800\">📸 KLIK!</text>\n    <!-- Other hand holding snack bag -->\n    <path d=\"M54,96 L8,112\" stroke=\"#F59E0B\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n    <rect x=\"-12\" y=\"102\" width=\"24\" height=\"28\" rx=\"4\" fill=\"#EF4444\" stroke=\"#FEF08A\" stroke-width=\"1.5\"/>\n    <text x=\"0\" y=\"120\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"8\" font-weight=\"800\">SNACK</text>\n  </g>\n\n  <!-- Two Statements Box Area (Fakta vs Opini) -->\n  <rect y=\"335\" width=\"800\" height=\"165\" fill=\"#F8FAFC\"/>\n  <line x1=\"0\" y1=\"335\" x2=\"800\" y2=\"335\" stroke=\"#CBD5E1\" stroke-width=\"2\"/>\n\n  <!-- Card Pernyataan A -->\n  <g transform=\"translate(20, 350)\" filter=\"url(#shadow5)\">\n    <rect width=\"370\" height=\"132\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#2563EB\" stroke-width=\"2.5\"/>\n    <rect width=\"142\" height=\"30\" rx=\"10\" fill=\"#2563EB\"/>\n    <text x=\"71\" y=\"20\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">PERNYATAAN A</text>\n    <text x=\"18\" y=\"58\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">\"Taman Nasional Tanjung Puting</text>\n    <text x=\"18\" y=\"80\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">memiliki pusat rehabilitasi untuk</text>\n    <text x=\"18\" y=\"102\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">merawat orang utan dan mengembalikan</text>\n    <text x=\"18\" y=\"122\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">mereka ke habitat aslinya.\"</text>\n  </g>\n\n  <!-- Card Pernyataan B -->\n  <g transform=\"translate(410, 350)\" filter=\"url(#shadow5)\">\n    <rect width=\"370\" height=\"132\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#D97706\" stroke-width=\"2.5\"/>\n    <rect width=\"142\" height=\"30\" rx=\"10\" fill=\"#D97706\"/>\n    <text x=\"71\" y=\"20\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"system-ui, sans-serif\" font-size=\"13\" font-weight=\"800\">PERNYATAAN B</text>\n    <text x=\"18\" y=\"64\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">\"Menurutku, berfoto jarak dekat</text>\n    <text x=\"18\" y=\"86\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">dengan orang utan adalah momen</text>\n    <text x=\"18\" y=\"108\" fill=\"#0F172A\" font-family=\"system-ui, sans-serif\" font-size=\"13.5\" font-weight=\"600\">paling keren saat liburan.\"</text>\n  </g>\n</svg>", "pertanyaan": "Jawablah dua hal berikut dalam pendapatmu: (1) Menurutmu, apakah tindakan wisatawan pada gambar boleh ditiru? Jelaskan alasanmu demi keamanan dan kelestarian orang utan! (2) Di antara Pernyataan A dan Pernyataan B pada gambar, manakah yang merupakan fakta dan manakah yang merupakan opini? Jelaskan alasannya!", "petunjuk": "Pastikan jawabanmu membahas KEDUA hal: penilaianmu terhadap tindakan wisatawan (swafoto/mendekat) DAN penjelasan mana yang Fakta serta mana yang Opini.", "topicKeywords": ["orang utan", "orangutan", "habitat", "swafoto", "foto", "selfie", "taman nasional", "tanjung puting", "bahaya", "berbahaya", "aturan", "larangan", "dilarang", "rehabilitasi", "liar", "wisatawan", "mendekat", "melindungi", "kelestarian", "camilan", "makanan", "hewan", "satwa", "aman", "keamanan"], "dualKeywords": ["fakta", "opini"], "minTopicHits": 2, "requireDualCheck": true}];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      studentName: "",
+      startedAt: null,
+      completedAt: null,
+      currentIndex: 0,
+      answers: ["", "", "", "", ""],
+      qualityTags: ["", "", "", "", ""],
+      rejections: []
+    };
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function djb2Hash(str) {
+      let h = 5381;
+      const s = str.toLowerCase();
+      for (let i = 0; i < s.length; i++) {
+        h = (((h << 5) + h) + s.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(16);
+    }
+
+    function normalizeText(text) {
+      return (text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function extractWords(text) {
+      const norm = normalizeText(text);
+      if (!norm) return [];
+      return norm.split(" ").filter(w => w.length >= 2 || w === "a" || w === "b");
+    }
+
+    function formatTimeID(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      return d.toLocaleString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function formatDuration(startIso, endIso) {
+      if (!startIso || !endIso) return "-";
+      const sec = Math.max(1, Math.round((new Date(endIso) - new Date(startIso)) / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m} menit ${s} detik` : `${s} detik`;
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function jaccardSimilarity(textA, textB) {
+      const setA = new Set(extractWords(textA));
+      const setB = new Set(extractWords(textB));
+      if (!setA.size || !setB.size) return 0;
+      let inter = 0;
+      setA.forEach(w => { if (setB.has(w)) inter++; });
+      const union = setA.size + setB.size - inter;
+      return union === 0 ? 0 : inter / union;
+    }
+
+    function isGibberishWord(w) {
+      if (w.length <= 2) return false;
+      if (/(.)\1{3,}/.test(w)) return true; // aaaa
+      if (/[bcdfghjklmnpqrstvwxyz]{5,}/.test(w)) return true; // 5+ consonants in a row
+      if (/(asdf|qwer|zxcv|jklm|hjkl|uiop|wkwk|hihi|hehe|haha|aaaa|bbbb)/.test(w)) return true;
+      const vowels = (w.match(/[aiueo]/g) || []).length;
+      if (w.length >= 5 && vowels === 0) return true;
+      return false;
+    }
+
+    // =========================================================================
+    // VALIDATION ENGINE (v5)
+    // =========================================================================
+    function validateAnswer(caseIdx, rawText, allAnswers) {
+      const text = (rawText || "").trim();
+      const norm = normalizeText(text);
+      const words = extractWords(text);
+      const c = CASES[caseIdx];
+
+      // 1. Profanity check
+      for (const w of words) {
+        if (BAD_WORD_HASHES.has(djb2Hash(w))) {
+          return {
+            ok: false,
+            code: "KATA_TIDAK_PANTAS",
+            message: "Jawaban terdeteksi mengandung kata yang kurang pantas. Gunakan bahasa yang sopan dan santun, ya!"
+          };
+        }
+      }
+
+      // 2. Minimum word count
+      if (words.length < CONFIG.MIN_WORDS) {
+        return {
+          ok: false,
+          code: "KURANG_KATA",
+          message: `Jawaban masih terlalu singkat (${words.length} kata). Tuliskan minimal ${CONFIG.MIN_WORDS} kata agar pendapat dan alasanmu jelas.`
+        };
+      }
+
+      // 3. Gibberish / keyboard smash check
+      const gibberishHits = words.filter(isGibberishWord);
+      if (gibberishHits.length >= 2 || (words.length > 0 && gibberishHits.length / words.length > 0.15)) {
+        return {
+          ok: false,
+          code: "KETIKAN_ACAK",
+          message: "Sistem mendeteksi ketikan acak atau kata tidak bermakna. Tuliskan pendapatmu dengan kata-kata bahasa Indonesia yang jelas."
+        };
+      }
+
+      // 4. Consecutive word spam & low unique ratio
+      let consecutiveDup = 0;
+      for (let i = 1; i < words.length; i++) {
+        if (words[i] === words[i - 1]) consecutiveDup++;
+      }
+      const uniqueRatio = new Set(words).size / words.length;
+      if (consecutiveDup >= 2 || uniqueRatio < 0.45) {
+        return {
+          ok: false,
+          code: "PENGULANGAN_KATA",
+          message: "Jawaban terlalu banyak mengulang kata yang sama. Kembangkan penjelasanmu dengan kalimat yang beragam."
+        };
+      }
+
+      // 5. Duplicate across other cases
+      if (Array.isArray(allAnswers)) {
+        for (let i = 0; i < allAnswers.length; i++) {
+          if (i !== caseIdx && allAnswers[i] && allAnswers[i].trim().length > 0) {
+            if (jaccardSimilarity(text, allAnswers[i]) >= 0.70) {
+              return {
+                ok: false,
+                code: "DUPLIKAT_KASUS",
+                message: `Jawaban terlalu mirip dengan jawabanmu pada Kasus ${i + 1}. Tuliskan analisa baru sesuai gambar pada Kasus ${caseIdx + 1}.`
+              };
+            }
+          }
+        }
+      }
+
+      // 6. Mandatory reasoning marker
+      const matchedReasons = REASONING_MARKERS.filter(m => norm.includes(m));
+      if (matchedReasons.length === 0) {
+        return {
+          ok: false,
+          code: "TANPA_PENALARAN",
+          message: "Pendapatmu belum memuat kata penalaran/alasan. Tambahkan penjelasan alasanmu menggunakan kata seperti 'karena', 'sebaiknya', 'agar', 'sehingga', atau 'menurut saya'."
+        };
+      }
+
+      // 7. Topic relevance check
+      const matchedTopics = c.topicKeywords.filter(k => norm.includes(k));
+      if (matchedTopics.length < c.minTopicHits) {
+        return {
+          ok: false,
+          code: "KURANG_RELEVAN",
+          message: "Jawabanmu belum cukup membahas situasi yang ada pada gambar. Perhatikan kembali gambar dan pertanyaan pemantik di atas!"
+        };
+      }
+
+      // 8. Dual check for Kasus 5 (Fakta & Opini + Orang Utan)
+      if (c.requireDualCheck && Array.isArray(c.dualKeywords)) {
+        const missingDual = c.dualKeywords.filter(dk => !norm.includes(dk));
+        if (missingDual.length > 0) {
+          return {
+            ok: false,
+            code: "BELUM_LENGKAP_FAKTA_OPINI",
+            message: "Pada Kasus 5 ada dua hal yang harus dijawab. Pastikan kamu juga menjelaskan mana Pernyataan yang termasuk 'fakta' dan mana yang termasuk 'opini' beserta alasannya!"
+          };
+        }
+      }
+
+      // 9. Quality evaluation (bonus badge)
+      const hasStrongStance = STRONG_STANCE_MARKERS.some(s => norm.includes(s));
+      const quality = (words.length >= 30 && hasStrongStance && matchedTopics.length >= 3)
+        ? "Sangat Baik (Opini Tegas & Mendalam)"
+        : (hasStrongStance ? "Baik (Opini Tegas)" : "Tuntas");
+
+      return {
+        ok: true,
+        wordCount: words.length,
+        uniqueRatio: Math.round(uniqueRatio * 100),
+        matchedReasons,
+        matchedTopics,
+        quality
+      };
+    }
+
+    // =========================================================================
+    // AUDIT CODE ENCODER / DECODER
+    // =========================================================================
+    function buildAuditCode() {
+      const payload = {
+        v: CONFIG.APP_VERSION,
+        id: CONFIG.APP_ID,
+        n: state.studentName,
+        st: state.startedAt,
+        en: state.completedAt,
+        wc: state.answers.map(a => extractWords(a).length),
+        q: state.qualityTags,
+        rc: state.rejections.length,
+        rl: state.rejections.slice(-15).map(r => ({
+          k: r.kasus,
+          c: r.code,
+          w: r.wordCount,
+          t: r.rawText.slice(0, 80)
+        }))
+      };
+      const jsonStr = JSON.stringify(payload);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const chk = djb2Hash(b64 + CONFIG.APP_ID).slice(0, 6).toUpperCase();
+      return `PAI-AUDIT:${chk}:${b64}`;
+    }
+
+    function decodeAuditCode(inputStr) {
+      const match = (inputStr || "").match(/PAI-AUDIT:([A-F0-9]{6}):([A-Za-z0-9+/=]+)/);
+      if (!match) return { ok: false, error: "Kode PAI-AUDIT tidak ditemukan dalam teks tersebut." };
+      const [, chk, b64] = match;
+      const expected = djb2Hash(b64 + CONFIG.APP_ID).slice(0, 6).toUpperCase();
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const data = JSON.parse(jsonStr);
+        return {
+          ok: true,
+          verified: chk === expected,
+          data
+        };
+      } catch (e) {
+        return { ok: false, error: "Format kode audit rusak atau tidak terbaca." };
+      }
+    }
+
+    // =========================================================================
+    // STORAGE HELPERS
+    // =========================================================================
+    function saveSession() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SESSION);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function archiveCompletedSession(auditCode) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ARCHIVE);
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift({
+          studentName: state.studentName,
+          startedAt: state.startedAt,
+          completedAt: state.completedAt,
+          answers: state.answers,
+          qualityTags: state.qualityTags,
+          rejections: state.rejections,
+          auditCode
+        });
+        localStorage.setItem(STORAGE_KEY_ARCHIVE, JSON.stringify(list.slice(0, 20)));
+      } catch (e) {}
+    }
+
+    function buildWhatsAppReportText(auditCode) {
+      const totalWords = state.answers.reduce((acc, a) => acc + extractWords(a).length, 0);
+      let lines = [
+        `*LAPORAN TUGAS LIBURAN — MODE 2 (ANALISA PENDAPAT)*`,
+        `Sekolah: ${CONFIG.SCHOOL_NAME}`,
+        `Mata Pelajaran: ${CONFIG.MAPEL} — ${CONFIG.KELAS}`,
+        `Materi: ${CONFIG.MATERI}`,
+        `────────────────────`,
+        `Nama Siswa: *${state.studentName}*`,
+        `Waktu Selesai: ${formatTimeID(state.completedAt)}`,
+        `Durasi: ${formatDuration(state.startedAt, state.completedAt)}`,
+        `Total Kata: ${totalWords} kata`,
+        `────────────────────`
+      ];
+      CASES.forEach((c, idx) => {
+        const wc = extractWords(state.answers[idx]).length;
+        lines.push(`*Kasus ${c.id} (${c.judul})* [${wc} kata | ${state.qualityTags[idx] || "Tuntas"}]`);
+        lines.push(state.answers[idx].trim());
+        lines.push("");
+      });
+      lines.push(`────────────────────`);
+      lines.push(`Kode Verifikasi Guru:`);
+      lines.push(auditCode);
+      return lines.join("\n");
+    }
+
+    // =========================================================================
+    // UI RENDERERS
+    // =========================================================================
+    function showView(viewId) {
+      ["viewStart", "viewQuiz", "viewDone", "viewGuru"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCase() {
+      const idx = state.currentIndex;
+      const c = CASES[idx];
+      document.getElementById("lblStudentActive").textContent = `Siswa: ${state.studentName}`;
+      document.getElementById("lblProgressCount").textContent = `Kasus ${idx + 1} dari ${CASES.length}`;
+      document.getElementById("progressFill").style.width = `${((idx + 1) / CASES.length) * 100}%`;
+
+      // Step dots
+      const dotsWrap = document.getElementById("stepDots");
+      dotsWrap.innerHTML = "";
+      CASES.forEach((item, i) => {
+        const d = document.createElement("div");
+        d.className = "step-dot" + (i === idx ? " active" : (state.answers[i] && i < idx ? " done" : ""));
+        d.textContent = (state.answers[i] && i < idx) ? `✓ K${i + 1}` : `K${i + 1}`;
+        dotsWrap.appendChild(d);
+      });
+
+      document.getElementById("caseBab").textContent = c.bab;
+      document.getElementById("caseRef").textContent = c.acuan;
+      document.getElementById("caseTitle").textContent = `Kasus ${c.id}: ${c.judul}`;
+      document.getElementById("caseSvgWrap").innerHTML = c.svg;
+      document.getElementById("caseQuestion").textContent = c.pertanyaan;
+      document.getElementById("caseHint").textContent = `💡 Petunjuk: ${c.petunjuk}`;
+
+      const textarea = document.getElementById("answerInput");
+      textarea.value = state.answers[idx] || "";
+      updateWordMeter();
+
+      const fb = document.getElementById("caseFeedback");
+      fb.classList.add("hidden");
+      fb.textContent = "";
+
+      document.getElementById("btnPrev").classList.toggle("hidden", idx === 0);
+      document.getElementById("btnNext").textContent =
+        idx === CASES.length - 1 ? "Periksa & Selesaikan Tugas ✓" : "Periksa & Lanjut →";
+    }
+
+    function updateWordMeter() {
+      const words = extractWords(document.getElementById("answerInput").value);
+      const badge = document.getElementById("wordBadge");
+      badge.textContent = `${words.length} / ${CONFIG.MIN_WORDS} kata`;
+      badge.classList.toggle("ok", words.length >= CONFIG.MIN_WORDS);
+      badge.classList.toggle("low", words.length < CONFIG.MIN_WORDS);
+    }
+
+    function renderDone() {
+      const auditCode = buildAuditCode();
+      const totalWords = state.answers.reduce((acc, a) => acc + extractWords(a).length, 0);
+      const avgWords = Math.round(totalWords / CASES.length);
+
+      document.getElementById("doneStats").innerHTML = `
+        <div class="stat-tile"><div class="st-label">Nama Siswa</div><div class="st-val">${escapeHtml(state.studentName)}</div></div>
+        <div class="stat-tile"><div class="st-label">Total Kata</div><div class="st-val">${totalWords} kata</div></div>
+        <div class="stat-tile"><div class="st-label">Rata-rata / Kasus</div><div class="st-val">${avgWords} kata</div></div>
+        <div class="stat-tile"><div class="st-label">Durasi</div><div class="st-val">${formatDuration(state.startedAt, state.completedAt)}</div></div>
+      `;
+
+      const recapWrap = document.getElementById("doneRecapList");
+      recapWrap.innerHTML = "";
+      CASES.forEach((c, idx) => {
+        const wc = extractWords(state.answers[idx]).length;
+        const div = document.createElement("div");
+        div.className = "recap-item";
+        div.innerHTML = `
+          <h4>
+            <span>Kasus ${c.id}: ${escapeHtml(c.judul)}</span>
+            <span style="font-size:0.78rem; color:#059669;">${wc} kata • ${escapeHtml(state.qualityTags[idx] || "Tuntas")}</span>
+          </h4>
+          <p>${escapeHtml(state.answers[idx].trim())}</p>
+        `;
+        recapWrap.appendChild(div);
+      });
+
+      document.getElementById("auditCodeDisplay").textContent = auditCode;
+
+      // Optional webhook submission
+      if (CONFIG.WEBHOOK_URL) {
+        fetch(CONFIG.WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            appId: CONFIG.APP_ID,
+            studentName: state.studentName,
+            kelas: CONFIG.KELAS,
+            mapel: CONFIG.MAPEL,
+            completedAt: state.completedAt,
+            totalWords,
+            answers: state.answers,
+            rejectionCount: state.rejections.length,
+            auditCode
+          })
+        }).catch(() => {});
+      }
+
+      archiveCompletedSession(auditCode);
+      try { localStorage.removeItem(STORAGE_KEY_SESSION); } catch (e) {}
+      showView("viewDone");
+    }
+
+    // =========================================================================
+    // TEACHER PANEL RENDERERS
+    // =========================================================================
+    function openGuruPanel() {
+      // Populate tester select
+      const sel = document.getElementById("testerCaseSelect");
+      sel.innerHTML = CASES.map((c, i) => `<option value="${i}">Kasus ${c.id}: ${escapeHtml(c.judul)}</option>`).join("");
+
+      // Populate local history
+      renderLocalHistory();
+
+      // Populate config info
+      document.getElementById("configSummaryBox").innerHTML = `
+        <p><strong>Versi Sistem:</strong> ${CONFIG.APP_VERSION} (${CONFIG.APP_ID})</p>
+        <p><strong>Sekolah:</strong> ${escapeHtml(CONFIG.SCHOOL_NAME)}</p>
+        <p><strong>Kelas / Mapel:</strong> ${escapeHtml(CONFIG.KELAS)} — ${escapeHtml(CONFIG.MAPEL)}</p>
+        <p><strong>Batas Minimal Kata:</strong> ${CONFIG.MIN_WORDS} kata per kasus</p>
+        <p><strong>Nomor WA Guru:</strong> ${CONFIG.WA_GURU ? CONFIG.WA_GURU : "<em>Belum diatur (membuka daftar kontak WA)</em>"}</p>
+        <p><strong>Webhook Google Sheets:</strong> ${CONFIG.WEBHOOK_URL ? "Aktif" : "<em>Belum diatur</em>"}</p>
+        <p><strong>Logo Custom Base64:</strong> ${CONFIG.LOGO_BASE64 ? "Terpasang" : "<em>Menggunakan emblem default PAI</em>"}</p>
+        <hr style="margin:12px 0; border:none; border-top:1px solid #E2E8F0;" />
+        <p style="font-size:0.84rem; color:#475569;">
+          Untuk mengubah nomor WA guru, memasang Base64 logo sekolah, atau menautkan Google Sheets webhook, buka file <code>k6-bindo-analisa-v5.html</code> dengan Notepad/VS Code lalu ubah bagian <code>const CONFIG = { ... }</code> di bagian atas skrip.
+        </p>
+      `;
+
+      showView("viewGuru");
+    }
+
+    function renderLocalHistory() {
+      const wrap = document.getElementById("localHistoryWrap");
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(STORAGE_KEY_ARCHIVE) || "[]");
+      } catch (e) {}
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="feedback-box" style="background:#F8FAFC; border:1px solid #CBD5E1; color:#475569;">Belum ada riwayat pengerjaan selesai yang tersimpan di perangkat ini.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((item, idx) => {
+        const rejHtml = item.rejections && item.rejections.length
+          ? item.rejections.map(r => `<div class="log-entry"><div class="reason">Kasus ${r.kasus} — ${r.code} (${r.wordCount} kata)</div><div class="raw">"${escapeHtml(r.rawText)}"</div></div>`).join("")
+          : `<div style="font-size:0.84rem; color:#059669; font-weight:700;">✓ Tidak ada percobaan ditolak (bersih).</div>`;
+        return `
+          <div class="recap-item">
+            <h4>
+              <span>#${idx + 1} ${escapeHtml(item.studentName)}</span>
+              <span style="font-size:0.78rem; color:#475569;">${formatTimeID(item.completedAt)} • Ditolak: ${(item.rejections || []).length}x</span>
+            </h4>
+            <div style="margin-top:8px;">${rejHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    function initApp() {
+      // Apply custom Base64 logo if provided
+      if (CONFIG.LOGO_BASE64) {
+        document.getElementById("schoolLogoBox").innerHTML = `<img src="${CONFIG.LOGO_BASE64}" alt="Logo Sekolah" />`;
+      }
+      document.getElementById("hdrSchool").textContent = CONFIG.SCHOOL_NAME;
+
+      // Check resumable session
+      const saved = loadSession();
+      if (saved && saved.studentName && !saved.completedAt) {
+        const filledCount = (saved.answers || []).filter(a => a && a.trim().length > 0).length;
+        document.getElementById("resumeText").textContent =
+          `Ditemukan pengerjaan tersimpan atas nama "${saved.studentName}" (progres: ${filledCount} dari ${CASES.length} kasus).`;
+        document.getElementById("resumeBanner").classList.remove("hidden");
+      }
+
+      document.getElementById("btnResume").addEventListener("click", () => {
+        const s = loadSession();
+        if (s) {
+          state = s;
+          renderCase();
+          showView("viewQuiz");
+        }
+      });
+
+      document.getElementById("btnResetSession").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY_SESSION); } catch (e) {}
+        document.getElementById("resumeBanner").classList.add("hidden");
+      });
+
+      // Start button
+      document.getElementById("btnStart").addEventListener("click", () => {
+        const rawName = document.getElementById("inputNama").value.trim();
+        const errBox = document.getElementById("startError");
+        if (!rawName) {
+          errBox.textContent = "Silakan ketik nama lengkapmu terlebih dahulu.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (rawName.toLowerCase() === CONFIG.GURU_ACCESS_CODE.toLowerCase()) {
+          errBox.classList.add("hidden");
+          document.getElementById("inputNama").value = "";
+          openGuruPanel();
+          return;
+        }
+        if (rawName.length < 2) {
+          errBox.textContent = "Nama terlalu pendek. Ketik nama lengkapmu dengan benar.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        errBox.classList.add("hidden");
+        state = {
+          studentName: rawName,
+          startedAt: new Date().toISOString(),
+          completedAt: null,
+          currentIndex: 0,
+          answers: ["", "", "", "", ""],
+          qualityTags: ["", "", "", "", ""],
+          rejections: []
+        };
+        saveSession();
+        renderCase();
+        showView("viewQuiz");
+      });
+
+      document.getElementById("inputNama").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("btnStart").click();
+      });
+
+      // Textarea live count + auto draft save
+      document.getElementById("answerInput").addEventListener("input", (e) => {
+        updateWordMeter();
+        state.answers[state.currentIndex] = e.target.value;
+        saveSession();
+      });
+
+      // Prev / Next
+      document.getElementById("btnPrev").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.answers[state.currentIndex] = document.getElementById("answerInput").value;
+          state.currentIndex--;
+          saveSession();
+          renderCase();
+        }
+      });
+
+      document.getElementById("btnNext").addEventListener("click", () => {
+        const idx = state.currentIndex;
+        const rawText = document.getElementById("answerInput").value;
+        const res = validateAnswer(idx, rawText, state.answers);
+        const fb = document.getElementById("caseFeedback");
+
+        if (!res.ok) {
+          state.rejections.push({
+            kasus: idx + 1,
+            timestamp: new Date().toISOString(),
+            code: res.code,
+            wordCount: extractWords(rawText).length,
+            rawText: rawText.trim().slice(0, 160)
+          });
+          saveSession();
+          fb.className = "feedback-box error";
+          fb.textContent = "⚠️ " + res.message;
+          fb.classList.remove("hidden");
+          return;
+        }
+
+        state.answers[idx] = rawText.trim();
+        state.qualityTags[idx] = res.quality;
+        fb.classList.add("hidden");
+
+        if (idx < CASES.length - 1) {
+          state.currentIndex++;
+          saveSession();
+          renderCase();
+        } else {
+          state.completedAt = new Date().toISOString();
+          saveSession();
+          renderDone();
+        }
+      });
+
+      // Zoom Modal
+      document.getElementById("illustrationFrame").addEventListener("click", () => {
+        document.getElementById("zoomSvgContainer").innerHTML = CASES[state.currentIndex].svg;
+        document.getElementById("zoomModal").classList.remove("hidden");
+      });
+      document.getElementById("btnCloseZoom").addEventListener("click", () => {
+        document.getElementById("zoomModal").classList.add("hidden");
+      });
+      document.getElementById("zoomModal").addEventListener("click", (e) => {
+        if (e.target.id === "zoomModal") document.getElementById("zoomModal").classList.add("hidden");
+      });
+
+      // Done Screen Actions
+      document.getElementById("btnSendWA").addEventListener("click", async () => {
+        const code = document.getElementById("auditCodeDisplay").textContent;
+        const report = buildWhatsAppReportText(code);
+        try { await navigator.clipboard.writeText(report); } catch (e) {}
+        const notice = document.getElementById("copyNotice");
+        notice.textContent = "✓ Laporan juga sudah otomatis disalin ke clipboard sebagai cadangan. Membuka WhatsApp...";
+        notice.classList.remove("hidden");
+        const phone = (CONFIG.WA_GURU || "").replace(/[^0-9]/g, "");
+        const url = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(report)}`
+          : `https://wa.me/?text=${encodeURIComponent(report)}`;
+        window.open(url, "_blank");
+      });
+
+      document.getElementById("btnCopyReport").addEventListener("click", async () => {
+        const code = document.getElementById("auditCodeDisplay").textContent;
+        const report = buildWhatsAppReportText(code);
+        const notice = document.getElementById("copyNotice");
+        try {
+          await navigator.clipboard.writeText(report);
+          notice.textContent = "✓ Laporan dan Kode Audit berhasil disalin! Sekarang kamu bisa menempelkannya (Paste) ke WhatsApp Guru.";
+        } catch (e) {
+          notice.textContent = "Silakan salin teks secara manual atau gunakan tombol Kirim ke WhatsApp.";
+        }
+        notice.classList.remove("hidden");
+      });
+
+      document.getElementById("btnNewStudent").addEventListener("click", () => {
+        document.getElementById("inputNama").value = "";
+        document.getElementById("resumeBanner").classList.add("hidden");
+        showView("viewStart");
+      });
+
+      // Guru Panel Controls
+      document.getElementById("btnExitGuru").addEventListener("click", () => showView("viewStart"));
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".guru-tab").forEach(t => t.classList.toggle("hidden", t.id !== target));
+        });
+      });
+
+      document.getElementById("btnDecodeAudit").addEventListener("click", () => {
+        const raw = document.getElementById("auditInput").value;
+        const res = decodeAuditCode(raw);
+        const box = document.getElementById("decodeResult");
+        if (!res.ok) {
+          box.innerHTML = `<div class="feedback-box error">❌ ${escapeHtml(res.error)}</div>`;
+          return;
+        }
+        const d = res.data;
+        const rejHtml = (d.rl && d.rl.length)
+          ? d.rl.map(r => `<div class="log-entry"><div class="reason">Kasus ${r.k} — ${escapeHtml(r.c)} (${r.w} kata)</div><div class="raw">"${escapeHtml(r.t)}"</div></div>`).join("")
+          : `<div class="feedback-box success">✓ Tidak ada percobaan yang ditolak sistem.</div>`;
+
+        box.innerHTML = `
+          <div class="feedback-box ${res.verified ? "success" : "error"}" style="margin-bottom:12px;">
+            ${res.verified ? "✓ Checksum Valid — Kode Audit Asli & Tidak Dimodifikasi" : "⚠️ Peringatan: Checksum tidak cocok atau berasal dari aplikasi berbeda."}
+          </div>
+          <div class="stats-grid">
+            <div class="stat-tile"><div class="st-label">Nama Siswa</div><div class="st-val">${escapeHtml(d.n)}</div></div>
+            <div class="stat-tile"><div class="st-label">Durasi</div><div class="st-val">${formatDuration(d.st, d.en)}</div></div>
+            <div class="stat-tile"><div class="st-label">Total Ditolak</div><div class="st-val">${d.rc} kali</div></div>
+            <div class="stat-tile"><div class="st-label">Versi</div><div class="st-val">${escapeHtml(d.v)}</div></div>
+          </div>
+          <div class="recap-item">
+            <h4>Rincian Jumlah Kata &amp; Kualitas per Kasus</h4>
+            <ul style="padding-left:18px; font-size:0.88rem; margin-top:6px;">
+              ${(d.wc || []).map((w, i) => `<li><strong>Kasus ${i + 1}:</strong> ${w} kata — <em>${escapeHtml((d.q || [])[i] || "-")}</em></li>`).join("")}
+            </ul>
+          </div>
+          <h4 style="font-size:0.92rem; margin:10px 0 6px;">Log Percobaan Ditolak (${d.rc}x):</h4>
+          ${rejHtml}
+        `;
+      });
+
+      document.getElementById("btnClearAudit").addEventListener("click", () => {
+        document.getElementById("auditInput").value = "";
+        document.getElementById("decodeResult").innerHTML = "";
+      });
+
+      document.getElementById("btnClearLocalHistory").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY_ARCHIVE); } catch (e) {}
+        renderLocalHistory();
+      });
+
+      document.getElementById("btnRunTest").addEventListener("click", () => {
+        const idx = parseInt(document.getElementById("testerCaseSelect").value, 10);
+        const txt = document.getElementById("testerAnswer").value;
+        const res = validateAnswer(idx, txt, []);
+        const out = document.getElementById("testerResult");
+        if (!res.ok) {
+          out.innerHTML = `<div class="feedback-box error">❌ DITOLAK [${res.code}]: ${escapeHtml(res.message)}</div>`;
+        } else {
+          out.innerHTML = `
+            <div class="feedback-box success">
+              ✓ LOLOS FILTER v5!<br/>
+              • Jumlah kata: <strong>${res.wordCount}</strong> | Variasi kata unik: <strong>${res.uniqueRatio}%</strong><br/>
+              • Kualitas: <strong>${escapeHtml(res.quality)}</strong><br/>
+              • Penanda penalaran terdeteksi: <code>${escapeHtml(res.matchedReasons.join(", "))}</code><br/>
+              • Kata kunci topik terdeteksi: <code>${escapeHtml(res.matchedTopics.join(", "))}</code>
+            </div>
+          `;
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas 3 Bahasa Inggris Kelas 5 — Turn Right! (Visiting Bara's House)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #10b981;
+      --bg1: #dbeafe;
+      --bg2: #d1fae5;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --radius: 20px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      margin: 6px auto 32px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.92);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform .15s ease;
+    }
+    .back-link:hover { transform: translateY(-1px); }
+
+    .sound-btn {
+      border: none;
+      background: rgba(255,255,255,0.92);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      margin-top: 0;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: color-mix(in srgb, var(--primary) 15%, white);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .info-box h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary-dark) 100%);
+      color: #fff;
+    }
+    .btn-full { width: 100%; }
+
+    .hidden { display: none !important; }
+
+    /* Quiz Header & Progress */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .pill {
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 15%, white);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .q-instruction {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-prompt {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.12rem, 3.2vw, 1.34rem);
+      line-height: 1.4;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    /* Visual widgets */
+    .visual-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .visual-caption {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #475569;
+      margin-top: 8px;
+    }
+
+    .comic-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+    }
+    .bubble-row.right {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .bubble-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 3px;
+      padding: 0 6px;
+    }
+    .bubble {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .bubble-row.right .bubble {
+      background: color-mix(in srgb, var(--primary) 12%, white);
+      border-color: var(--primary);
+    }
+    .bubble.blank {
+      border-style: dashed;
+      color: var(--primary-dark);
+      background: #ffffff;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .options-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all .15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, white);
+      transform: translateY(-1px);
+    }
+    .opt-btn.big-card {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 12px;
+      gap: 6px;
+    }
+    .opt-btn.big-card .opt-icon { font-size: 2rem; }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #14532d;
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #7f1d1d;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--err);
+      color: #fff;
+    }
+
+    /* Word Builder */
+    .builder-tray {
+      min-height: 64px;
+      background: #f8fafc;
+      border: 2px dashed var(--primary);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .tray-placeholder {
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: transform .1s, background .15s;
+    }
+    .chip:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, white);
+    }
+    .chip.in-tray {
+      background: color-mix(in srgb, var(--primary) 15%, white);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 3px 0 color-mix(in srgb, var(--primary) 40%, white);
+    }
+    .chip.used {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* Matching Pairs */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-col-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+      text-align: center;
+    }
+    .match-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all .15s;
+    }
+    .match-card.selected {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 15%, white);
+      transform: scale(1.02);
+    }
+    .match-card.matched {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #14532d;
+      cursor: default;
+    }
+    .match-card.shake {
+      background: var(--err-bg);
+      border-color: var(--err);
+      animation: shake .35s;
+    }
+
+    /* Sequence Ordering */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: left;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .order-item.picked {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, white);
+    }
+    .order-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .order-item.picked .order-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Feedback Box */
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+    .feedback.ok {
+      background: var(--ok-bg);
+      color: #14532d;
+      border: 2px solid #86efac;
+    }
+    .feedback.err {
+      background: var(--err-bg);
+      color: #7f1d1d;
+      border: 2px solid #fca5a5;
+    }
+
+    /* Finish / Certificate */
+    .cert-box {
+      border: 3px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--primary) 8%, white) 100%);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .cert-trophy { font-size: 3.4rem; margin-bottom: 6px; }
+    .cert-badge {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .cert-badge.pending {
+      background: #d97706;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+      text-align: left;
+    }
+    .cert-item {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .cert-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .cert-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .screenshot-note {
+      background: #fef9c3;
+      border: 2px solid #fde047;
+      color: #713f12;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 18px 15px; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .match-grid { gap: 8px; }
+      .match-card { font-size: 0.88rem; padding: 10px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <a class="back-link" href="index.html">⬅ Kembali ke Menu Utama</a>
+      <button class="sound-btn" id="soundToggle" type="button">🔊 Suara: Aktif</button>
+    </div>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card">
+      <div class="hero-badge" id="heroBadge"></div>
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+
+      <div class="info-box">
+        <h3>📌 Petunjuk Pengerjaan (Baca Dulu Ya!)</h3>
+        <ul>
+          <li>Isi <b>Nama Lengkap</b> kamu di kotak bawah sebelum mulai.</li>
+          <li>Ada <b>25 soal seru</b> dengan bentuk permainan yang bervariasi (tidak monoton pilihan ganda saja!).</li>
+          <li><b>Tidak perlu upload foto atau file apa pun</b> — cukup klik/ketuk jawaban langsung di layar.</li>
+          <li>Untuk dinyatakan <b>TUNTAS</b>, skor harus mencapai <b>100 (25/25 benar)</b>. Kalau masih ada yang keliru, di akhir ada tombol <b>Perbaiki Soal yang Salah</b> supaya bisa langsung diperbaiki sampai 100!</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <label for="studentName">✏️ Nama Lengkap Siswa:</label>
+        <input id="studentName" class="text-input" type="text" placeholder="Ketik namamu di sini..." autocomplete="name" />
+      </div>
+
+      <button id="startBtn" class="btn btn-primary btn-full" type="button">🚀 Mulai Kerjakan Tugas</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="card hidden">
+      <div class="quiz-meta">
+        <span class="pill" id="metaStudent">👤 Siswa</span>
+        <span class="pill" id="metaProgress">Soal 1 / 25</span>
+        <span class="pill pill-ok" id="metaMastered">✅ Tuntas: 0 / 25</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div id="questionArea"></div>
+
+      <div id="feedbackBox" class="feedback hidden"></div>
+
+      <div class="action-row" style="margin-top: 16px;">
+        <button id="nextBtn" class="btn btn-primary btn-full hidden" type="button">Soal Berikutnya ➜</button>
+      </div>
+    </section>
+
+    <!-- FINISH SCREEN -->
+    <section id="finishScreen" class="card hidden">
+      <div class="cert-box" id="certBox">
+        <div class="cert-trophy" id="certTrophy">🏆</div>
+        <div class="cert-badge" id="certBadge">TUNTAS 100%</div>
+        <h2 id="certHeading" style="margin-bottom:4px;">Hebat Sekali!</h2>
+        <p id="certSub" style="color:#475569;margin-top:0;"></p>
+
+        <div class="cert-grid">
+          <div class="cert-item">
+            <div class="cert-label">Nama Siswa</div>
+            <div class="cert-val" id="resName">-</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-label">Kelas & Mapel</div>
+            <div class="cert-val" id="resSubject">-</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-label">Materi Tugas</div>
+            <div class="cert-val" id="resTopic">-</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-label">Skor Akhir</div>
+            <div class="cert-val" id="resScore">-</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-label">Status</div>
+            <div class="cert-val" id="resStatus">-</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-label">Waktu Selesai</div>
+            <div class="cert-val" id="resTime">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-note hidden" id="screenshotNote">
+        📸 <b>Bukti Selesai:</b> Ambil <b>tangkapan layar (screenshot)</b> kotak sertifikat di atas lalu kirimkan ke Abi/Guru lewat WhatsApp ya!
+      </div>
+
+      <div class="action-row">
+        <button id="retryWrongBtn" class="btn btn-primary btn-full hidden" type="button">🔁 Perbaiki Soal yang Salah</button>
+        <button id="restartBtn" class="btn btn-secondary btn-full" type="button">🔄 Ulangi Semua 25 Soal dari Awal</button>
+        <a class="btn btn-accent btn-full" style="text-decoration:none;" href="index.html">🏠 Kembali ke Menu Utama</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUIZ_DATA = {"config": {"pageTitle": "Tugas 3 Bahasa Inggris Kelas 5 — Turn Right! (Visiting Bara's House)", "badge": "📙 Kelas 5 • Bahasa Inggris • Tugas 3 dari 3", "title": "Chapter 3 (A): Turn Right!", "subtitle": "Subbab A — Membaca Peta Lingkungan, Memberi & Bertanya Petunjuk Arah, dan Cerita Visiting Bara", "shortTopic": "Tugas 3: Turn Right! (Bab 3A)", "primary": "#2563eb", "primaryDark": "#1d4ed8", "accent": "#10b981", "bg1": "#dbeafe", "bg2": "#d1fae5"}, "questions": [{"type": "mc", "badge": "🚦 BACA RAMBU ARAH", "instruction": "Lihat tanda panah pada rambu di bawah ini (Worksheet 3.1 halaman 64), lalu pilih petunjuk arah yang tepat!", "prompt": "What direction does this sign show?", "sign": {"kind": "right", "caption": "Rambu arah panah berbelok ke kanan"}, "options": ["Turn right on Garuda Street.", "Turn left on Garuda Street.", "Go straight on Merpati Street.", "Cross Garuda Street."], "answer": 0, "explanation": "Panah berbelok ke kanan berarti 'Turn right' (belok kanan)."}, {"type": "match", "badge": "🃏 COCOKKAN 3 PASANG", "instruction": "Pasangkan ungkapan arah dalam bahasa Inggris (kiri) dengan artinya dalam bahasa Indonesia (kanan).", "prompt": "Pasangkan 3 petunjuk arah berikut!", "leftTitle": "Directions", "rightTitle": "Artinya", "pairs": [["go straight", "jalan lurus"], ["turn left", "belok kiri"], ["turn right", "belok kanan"]], "explanation": "go straight = jalan lurus, turn left = belok kiri, turn right = belok kanan."}, {"type": "mc", "badge": "🗺️ NAVIGATOR PETA", "instruction": "Ikuti rute pada peta mulai dari titik merah START (Pipit's House), sesuai Game Time nomor 3 halaman 74!", "prompt": "You are at <b>Pipit's House</b>. Go straight on Garuda Street, then turn right on Merpati Street. Continue straight on Merpati Street. The place is in front of you. You swim here. Where are you?", "map": {"start": "pipit"}, "options": ["South Beach", "SD Nusantara", "Market", "Mosque"], "answer": 0, "explanation": "Dari rumah Pipit jalan lurus ke timur di Garuda Street, lalu belok kanan (ke selatan) menyusuri Merpati Street hingga lurus ke depan: kamu tiba di South Beach!"}, {"type": "mc", "badge": "🚦 BACA RAMBU ARAH", "instruction": "Perhatikan rambu panah di bawah ini, lalu pilih kalimat petunjuk arah yang sesuai!", "prompt": "What direction does this sign show?", "sign": {"kind": "straight", "caption": "Rambu panah lurus ke depan"}, "options": ["Go straight on Merpati Street.", "Turn right on Garuda Street.", "Turn left on Garuda Street.", "Cross Garuda Street."], "answer": 0, "explanation": "Panah lurus ke depan berarti 'Go straight' (jalan lurus)."}, {"type": "builder", "badge": "🧩 SUSUN KALIMAT", "instruction": "Susun kata-kata ini menjadi pertanyaan untuk menanyakan letak rumah Bara (halaman 63 & 75)!", "prompt": "Susun kalimat tanya yang benar:", "words": ["Where", "is", "Bara's", "house?"], "explanation": "'Where is ...?' adalah ungkapan untuk menanyakan letak suatu tempat."}, {"type": "mc", "badge": "🗺️ NAVIGATOR PETA", "instruction": "Bayangkan kamu berjalan dari titik START (South Beach) menghadap ke atas (utara) menyusuri Merpati Street! Ikuti Game Time nomor 4 halaman 74.", "prompt": "You are from the <b>beach</b>. Go straight on Merpati Street, then turn right on Garuda Street. The place is on the <b>left side</b> of the street. You study here. What place is it?", "map": {"start": "beach"}, "options": ["SD Nusantara", "Kelontong Shop", "Church", "Pipit's House"], "answer": 0, "explanation": "Dari pantai lurus ke utara di Merpati Street, belok kanan (timur) ke Garuda Street: di sisi kiri jalan terdapat SD Nusantara (tempat belajar)!"}, {"type": "match", "badge": "🃏 COCOKKAN 3 PASANG", "instruction": "Pasangkan ungkapan lokasi dari lagu halaman 65 & cerita halaman 71 dengan artinya dalam bahasa Indonesia.", "prompt": "Cocokkan 3 ungkapan lokasi berikut!", "leftTitle": "Bahasa Inggris", "rightTitle": "Artinya", "pairs": [["on the left side", "di sisi kiri"], ["on the right side", "di sisi kanan"], ["at the end of the street", "di ujung jalan"]], "explanation": "on the left side = di sisi kiri, on the right side = di sisi kanan, at the end of the street = di ujung jalan."}, {"type": "mc", "badge": "💬 DIALOG LAGU (HAL. 65)", "instruction": "Ingat lirik lagu di Song Time halaman 65 saat seseorang bertanya jalan dengan sopan!", "prompt": "Kata sopan apa yang diucapkan di awal sebelum bertanya 'Where is the school?'?", "comic": [{"who": "Pejalan Kaki", "side": "left", "text": ".......... Where is the school?", "blank": true}, {"who": "Warga", "side": "right", "text": "Go straight. It is on the left side of the street."}], "options": ["Excuse me.", "Good night.", "How much is it?", "Toast the bread."], "answer": 0, "explanation": "Di lagu halaman 65, sebelum menanyakan arah kepada orang lain kita mengucapkan 'Excuse me.' (Permisi)."}, {"type": "tf", "badge": "🕵️ DETEKTIF CERITA", "instruction": "Ingat cerita 'Visiting Bara' di Comic Strip 3.1 dan Worksheet 3.4 halaman 70. Pernyataan ini BENAR atau SALAH?", "prompt": "Pernyataan: \"Bara was unwell, so Pipit, Mita, and Ferdinand visited him.\"", "choices": [{"icon": "✅", "label": "BENAR (True)"}, {"icon": "❌", "label": "SALAH (False)"}], "answer": 0, "explanation": "Benar! Bara sedang sakit (unwell), sehingga Pipit, Mita, dan Ferdinand pergi menjenguknya."}, {"type": "mc", "badge": "🗺️ NAVIGATOR PETA", "instruction": "Mulai lagi dari titik START (South Beach), berjalan ke utara di Merpati Street. Ikuti Game Time nomor 5 halaman 74!", "prompt": "You are from the <b>beach</b>. Go straight on Merpati Street, then turn right on Garuda Street. The place is on the <b>right side</b> of the street. You buy snacks here. What place is it?", "map": {"start": "beach"}, "options": ["Kelontong Shop", "SD Nusantara", "Soccer Field", "Mosque"], "answer": 0, "explanation": "Dari pantai jalan lurus ke utara di Merpati Street, lalu belok kanan ke Garuda Street: di sisi kanan jalan ada Kelontong Shop (toko kelontong untuk beli camilan)."}, {"type": "mc", "badge": "🚦 BACA RAMBU ARAH", "instruction": "Perhatikan gambar zebra cross untuk menyeberang jalan (Worksheet 3.1 halaman 64), lalu pilih kalimat yang tepat!", "prompt": "What does this picture mean?", "sign": {"kind": "cross", "caption": "Menyeberang jalan di zebra cross (ingat tengok kiri & kanan!)"}, "options": ["Cross Garuda Street.", "Turn left on Garuda Street.", "Turn right on Merpati Street.", "It is at the end of the street."], "answer": 0, "explanation": "'Cross Garuda Street.' artinya menyeberangi Jalan Garuda. Ingat pesan K3 halaman 68: tengok kiri dan kanan sebelum menyeberang!"}, {"type": "builder", "badge": "🧩 SUSUN KALIMAT", "instruction": "Susun kata-kata ini menjadi petunjuk arah pertama dari pasar (halaman 71): 'Dari pasar kamu jalan lurus di Jalan Garuda.'", "prompt": "Susun kalimat petunjuk arah yang benar:", "words": ["From", "the market", "you", "go straight", "on Garuda Street."], "explanation": "'From the market you go straight on Garuda Street.' adalah langkah pertama menuju rumah Bara."}, {"type": "tf", "badge": "🕵️ DETEKTIF CERITA", "instruction": "Cek pernyataan nomor 2 di Worksheet 3.4 halaman 70 tentang cerita 'Visiting Bara'!", "prompt": "Pernyataan: \"Pipit brought chicken porridge for Ferdinand.\"", "choices": [{"icon": "✅", "label": "BENAR (True)"}, {"icon": "❌", "label": "SALAH (False)"}], "answer": 1, "explanation": "Salah! Pipit membawa semangkuk bubur ayam (a bowl of chicken porridge) untuk Bara yang sedang sakit, bukan untuk Ferdinand."}, {"type": "mc", "badge": "🗺️ NAVIGATOR PETA", "instruction": "Ikuti rute lengkap dari titik START (Market) seperti di Worksheet 3.5–3.6 halaman 71–72!", "prompt": "From the <b>Market</b>, go straight on Garuda Street. Turn right on Merpati Street. Go straight on Merpati Street. At the end of Merpati Street, turn left. The place is on the left side, in front of the beach. What place is it?", "map": {"start": "market"}, "options": ["Bara's House", "Mita's House", "Pipit's House", "Mosque"], "answer": 0, "explanation": "Rute tersebut membawa kita tepat ke depan rumah Bara (Bara's House) yang berada di sisi kiri jalan, tepat di depan pantai!"}, {"type": "match", "badge": "🃏 COCOKKAN 3 PASANG", "instruction": "Pasangkan nama tempat umum di peta lingkungan Pipit (halaman 63 & 65) dengan artinya dalam bahasa Indonesia.", "prompt": "Cocokkan 3 tempat umum berikut!", "leftTitle": "Public Places", "rightTitle": "Artinya", "pairs": [["grocery store", "toko kelontong / bahan makanan"], ["soccer field", "lapangan sepak bola"], ["mosque", "masjid"]], "explanation": "grocery store = toko bahan makanan/kelontong, soccer field = lapangan sepak bola, mosque = masjid."}, {"type": "mc", "badge": "💬 DIALOG SOPAN (HAL. 75)", "instruction": "Setelah temanmu selesai memberitahu arah jalan ke rumah Bara dan kamu mengucapkan 'Thank you.', apa jawaban sopan temanmu?", "prompt": "Lengkapi balasan dialog pada contoh halaman 75!", "comic": [{"who": "Student 1", "side": "left", "text": "Thank you for telling me the direction to Bara's house."}, {"who": "Student 2", "side": "right", "text": "..........", "blank": true}], "options": ["You're welcome.", "Excuse me.", "Turn left.", "I am unwell."], "answer": 0, "explanation": "Saat seseorang mengucapkan 'Thank you.', jawaban sopannya adalah 'You're welcome.' (Sama-sama)."}, {"type": "order", "badge": "🔢 URUTKAN RUTE PETA", "instruction": "Urutkan 4 langkah perjalanan dari Market ke rumah Bara sesuai Worksheet 3.5 halaman 71!", "prompt": "Ketuk langkah 1 sampai 4 secara berurutan:", "steps": ["From the market you go straight on Garuda Street.", "Then, you turn right on Merpati Street.", "You go straight on Merpati Street.", "At the end of Merpati Street, you turn left to see Bara's house."], "explanation": "Urutan rute ke rumah Bara: lurus di Garuda St → belok kanan ke Merpati St → lurus di Merpati St → di ujung jalan belok kiri."}, {"type": "mc", "badge": "🗺️ NAVIGATOR PETA", "instruction": "Mulai dari titik START (South Beach) dan ikuti petunjuk Game Time nomor 2 halaman 74!", "prompt": "You are from the <b>beach</b>. Go straight on Merpati Street, then turn right on Garuda Street. The place is on the right side of the street, beside Ferdinand's house. Christians pray here. What place is it?", "map": {"start": "beach"}, "options": ["Church", "Mosque", "Playgroup", "Market"], "answer": 0, "explanation": "Di sebelah kanan Jalan Garuda setelah toko kelontong dan dekat rumah Ferdinand terdapat Church (gereja)."}, {"type": "builder", "badge": "🧩 SUSUN KALIMAT", "instruction": "Susun kata-kata ini menjadi petunjuk arah: 'Kemudian, kamu belok kanan di Jalan Merpati.'", "prompt": "Susun kalimat yang tepat:", "words": ["Then,", "you", "turn right", "on", "Merpati Street."], "explanation": "'Then, you turn right on Merpati Street.' menggunakan kata depan 'on' sebelum nama jalan."}, {"type": "tf", "badge": "🕵️ DETEKTIF CERITA", "instruction": "Ingat tempat Mita membeli kue kering untuk Bara (Worksheet 3.3 & 3.4 halaman 69–70). BENAR atau SALAH?", "prompt": "Pernyataan: \"Mita bought cookies at the grocery store for Bara.\"", "choices": [{"icon": "✅", "label": "BENAR (True)"}, {"icon": "❌", "label": "SALAH (False)"}], "answer": 0, "explanation": "Benar! Di Worksheet 3.3 halaman 69 tertulis jelas: 'Mita bought cookies at the grocery store.' (Sedangkan Ferdinand membeli buah di market)."}, {"type": "match", "badge": "🃏 COCOKKAN 3 PASANG", "instruction": "Ingat buah tangan yang dibawa masing-masing teman saat menjenguk Bara (halaman 69–70)!", "prompt": "Pasangkan tokoh dengan oleh-oleh yang dibawanya untuk Bara:", "leftTitle": "Tokoh", "rightTitle": "Yang Dibawa", "pairs": [["Pipit", "A bowl of chicken porridge"], ["Mita", "Cookies from the grocery store"], ["Ferdinand", "Fruits from the market"]], "explanation": "Pipit membawa bubur ayam, Mita membawa kue kering dari toko kelontong, dan Ferdinand membawa buah-buahan dari pasar."}, {"type": "mc", "badge": "💬 DIALOG LAGU (HAL. 65)", "instruction": "Ingat bait terakhir lagu di halaman 65 tentang arah menuju pantai (the beach)!", "prompt": "Di manakah letak pantai menurut lagu halaman 65?", "comic": [{"who": "Pengunjung", "side": "left", "text": "Where is the beach?"}, {"who": "Penduduk Lokal", "side": "right", "text": "Turn right and go straight. ..........", "blank": true}], "options": ["It's at the end of the street.", "It's in the kitchen drawer.", "It's above the stove.", "It's forty thousand rupiah."], "answer": 0, "explanation": "Di lagu halaman 65: 'Where is the beach? Turn right and go straight. It's at the end of the street.'"}, {"type": "mc", "badge": "🗺️ NAVIGATOR PETA", "instruction": "Sekarang kita mulai dari titik START (SD Nusantara) lalu keluar ke Jalan Garuda menghadap ke kiri (barat)!", "prompt": "From <b>SD Nusantara</b>, go straight west on Garuda Street and cross Merpati Street. Look on your <b>right side</b> (north side of Garuda Street). What place do you find?", "map": {"start": "sd"}, "options": ["Market", "Pipit's House", "Bara's House", "Kelontong Shop"], "answer": 0, "explanation": "Berjalan ke barat di Garuda Street melewati perempatan Merpati Street: di sisi kanan (utara) adalah Market, sedangkan di sisi kiri (selatan) adalah Pipit's House."}, {"type": "builder", "badge": "🧩 SUSUN KALIMAT", "instruction": "Susun kata-kata ini menjadi kalimat letak rumah Bara (halaman 71): 'Rumahnya ada di depan pantai.'", "prompt": "Susun kalimat yang tepat:", "words": ["It", "is", "in front of", "the", "beach."], "explanation": "'in front of' artinya di depan: 'It is in front of the beach.'"}, {"type": "order", "badge": "🔢 URUTKAN CERITA", "instruction": "Urutkan kejadian dalam cerita 'Visiting Bara' (Worksheet 3.3 halaman 69) dari awal sampai akhir!", "prompt": "Ketuk urutan kejadian 1 sampai 4:", "steps": ["Bara was unwell at home.", "Pipit brought chicken porridge, Mita bought cookies, and Ferdinand bought fruits.", "Pipit and Mita met Ferdinand on the way.", "Pipit, Mita, and Ferdinand visited Bara together."], "explanation": "Bara sakit → ketiga temannya menyiapkan buah tangan masing-masing → mereka bertemu di jalan → mereka bersama-sama menjenguk Bara."}]};
+    const CONFIG = QUIZ_DATA.config;
+    const ALL_QUESTIONS = QUIZ_DATA.questions;
+
+    let studentName = "";
+    let soundOn = true;
+    let audioCtx = null;
+
+    let masteredIds = new Set();
+    let roundQueue = [];
+    let currentPos = 0;
+    let locked = false;
+
+    document.getElementById("heroBadge").textContent = CONFIG.badge;
+    document.getElementById("heroTitle").textContent = CONFIG.title;
+    document.getElementById("heroSub").textContent = CONFIG.subtitle;
+
+    const savedName = localStorage.getItem("pa_k5_student_name") || "";
+    if (savedName) document.getElementById("studentName").value = savedName;
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === "err") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.1);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.type = "sine";
+            o.frequency.setValueAtTime(f, now + idx * 0.11);
+            g.gain.setValueAtTime(0.14, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.28);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.28);
+          });
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("soundToggle").textContent = soundOn ? "🔊 Suara: Aktif" : "🔇 Suara: Mati";
+    });
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Visual widget: Kitchen Preposition Diagram (Ch 2)
+    function createPrepVisual(prep) {
+      const scenes = {
+        on: `
+          <svg viewBox="0 0 260 130" width="260" height="130">
+            <rect x="20" y="75" width="220" height="16" rx="6" fill="#d97706"/>
+            <rect x="35" y="91" width="12" height="30" fill="#b45309"/>
+            <rect x="213" y="91" width="12" height="30" fill="#b45309"/>
+            <ellipse cx="130" cy="67" rx="44" ry="10" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+            <ellipse cx="130" cy="65" rx="28" ry="5" fill="#e0f2fe"/>
+            <text x="130" y="34" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#0f172a">🍽️ Plate</text>
+            <text x="130" y="114" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="800" fill="#475569">Kitchen Shelf (Rak Dapur)</text>
+          </svg>`,
+        in: `
+          <svg viewBox="0 0 260 130" width="260" height="130">
+            <rect x="45" y="25" width="170" height="82" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+            <rect x="60" y="38" width="140" height="56" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="130" y="74" text-anchor="middle" font-family="Fredoka" font-size="22" font-weight="700" fill="#0f172a">🥄 Spoon</text>
+            <text x="130" y="123" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="800" fill="#475569">Inside Kitchen Drawer (Di Dalam Laci)</text>
+          </svg>`,
+        above: `
+          <svg viewBox="0 0 260 135" width="260" height="135">
+            <line x1="70" y1="18" x2="190" y2="18" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="130" y1="18" x2="130" y2="34" stroke="#64748b" stroke-width="3"/>
+            <rect x="82" y="34" width="96" height="28" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+            <text x="130" y="53" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0369a1">Strainer Spoon</text>
+            <text x="130" y="79" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="#64748b">↕ (menggantung di atas)</text>
+            <rect x="65" y="88" width="130" height="36" rx="8" fill="#334155"/>
+            <circle cx="100" cy="106" r="9" fill="#ef4444"/>
+            <circle cx="160" cy="106" r="9" fill="#ef4444"/>
+            <text x="130" y="109" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#fff">STOVE</text>
+          </svg>`,
+        under: `
+          <svg viewBox="0 0 260 140" width="260" height="140">
+            <rect x="45" y="18" width="170" height="110" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+            <line x1="45" y1="70" x2="215" y2="70" stroke="#b45309" stroke-width="5"/>
+            <text x="130" y="52" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="700" fill="#0f172a">🥣 Bowl (Rak Atas)</text>
+            <text x="130" y="108" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#0369a1">🍳 Saucepan (Rak Bawah)</text>
+          </svg>`
+      };
+      return `<div class="visual-box">${scenes[prep.kind] || ""}<div class="visual-caption">${prep.caption || ""}</div></div>`;
+    }
+
+    // Visual widget: Direction Road Sign (Ch 3A)
+    function createSignVisual(sign) {
+      const svgs = {
+        right: `<svg viewBox="0 0 140 140" width="130" height="130"><rect x="10" y="10" width="120" height="120" rx="22" fill="#2563eb" stroke="#1e40af" stroke-width="5"/><path d="M46 105 V62 Q46 46 62 46 H86" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><polygon points="82,28 112,46 82,64" fill="#fff"/></svg>`,
+        left: `<svg viewBox="0 0 140 140" width="130" height="130"><rect x="10" y="10" width="120" height="120" rx="22" fill="#2563eb" stroke="#1e40af" stroke-width="5"/><path d="M94 105 V62 Q94 46 78 46 H54" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><polygon points="58,28 28,46 58,64" fill="#fff"/></svg>`,
+        straight: `<svg viewBox="0 0 140 140" width="130" height="130"><rect x="10" y="10" width="120" height="120" rx="22" fill="#16a34a" stroke="#15803d" stroke-width="5"/><line x1="70" y1="108" x2="70" y2="48" stroke="#fff" stroke-width="12" stroke-linecap="round"/><polygon points="50,54 70,24 90,54" fill="#fff"/></svg>`,
+        cross: `<svg viewBox="0 0 140 140" width="130" height="130"><rect x="10" y="10" width="120" height="120" rx="22" fill="#f59e0b" stroke="#b45309" stroke-width="5"/><rect x="24" y="54" width="92" height="36" fill="#334155" rx="4"/><rect x="34" y="60" width="12" height="24" fill="#fff"/><rect x="54" y="60" width="12" height="24" fill="#fff"/><rect x="74" y="60" width="12" height="24" fill="#fff"/><rect x="94" y="60" width="12" height="24" fill="#fff"/><text x="70" y="42" text-anchor="middle" font-size="22">🚶</text></svg>`
+      };
+      return `<div class="visual-box">${svgs[sign.kind] || ""}<div class="visual-caption">${sign.caption || ""}</div></div>`;
+    }
+
+    // Visual widget: Pipit's Neighborhood Interactive Mini-Map (Ch 3A - 100% faithful to Book p.63/73)
+    function createMapVisual(mapCfg) {
+      const starts = {
+        beach: { x: 255, y: 278, label: "START (Beach)" },
+        market: { x: 112, y: 122, label: "START (Market)" },
+        pipit: { x: 112, y: 186, label: "START (Pipit's House)" },
+        sd: { x: 356, y: 108, label: "START (SD Nusantara)" }
+      };
+      const st = starts[mapCfg.start] || starts.beach;
+      return `
+        <div class="visual-box" style="padding:10px;background:#f0fdf4;border-color:#86efac;">
+          <svg viewBox="0 0 520 325" width="520" height="325" aria-label="Peta Pipit's Neighborhood">
+            <!-- Grass Background -->
+            <rect x="0" y="0" width="520" height="275" rx="14" fill="#dcfce7"/>
+            <!-- South Beach (Bottom) -->
+            <rect x="0" y="272" width="520" height="53" rx="10" fill="#38bdf8"/>
+            <rect x="0" y="264" width="520" height="14" fill="#fde68a"/>
+            <text x="260" y="305" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="700" fill="#ffffff" letter-spacing="2">🏖️ SOUTH BEACH</text>
+
+            <!-- Roads: Garuda Street (Horizontal) & Merpati Street (Vertical) & Beach Road -->
+            <rect x="12" y="138" width="496" height="32" fill="#475569"/>
+            <line x1="18" y1="154" x2="502" y2="154" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10,8"/>
+
+            <rect x="238" y="12" width="34" height="248" fill="#475569"/>
+            <line x1="255" y1="18" x2="255" y2="252" stroke="#f8fafc" stroke-width="2" stroke-dasharray="10,8"/>
+
+            <!-- Bottom Beachside Road going East to Bara's House -->
+            <rect x="238" y="238" width="265" height="26" fill="#475569"/>
+            <line x1="255" y1="251" x2="496" y2="251" stroke="#f8fafc" stroke-width="2" stroke-dasharray="8,6"/>
+
+            <!-- Street Labels -->
+            <rect x="44" y="143" width="114" height="20" rx="5" fill="#1e293b" opacity="0.88"/>
+            <text x="101" y="157" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#fde047">Garuda Street</text>
+
+            <rect x="330" y="143" width="114" height="20" rx="5" fill="#1e293b" opacity="0.88"/>
+            <text x="387" y="157" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#fde047">Garuda Street</text>
+
+            <rect x="206" y="188" width="98" height="20" rx="5" fill="#1e293b" opacity="0.88"/>
+            <text x="255" y="202" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#fde047">Merpati Street</text>
+
+            <!-- TOP-LEFT QUADRANT (North of Garuda, West of Merpati) -->
+            <rect x="135" y="14" width="90" height="34" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+            <text x="180" y="35" text-anchor="middle" font-family="Nunito" font-size="11.5" font-weight="800" fill="#0f766e">🕌 Mosque</text>
+
+            <rect x="115" y="56" width="110" height="34" rx="8" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+            <text x="170" y="77" text-anchor="middle" font-family="Nunito" font-size="11.5" font-weight="800" fill="#14532d">⚽ Soccer Field</text>
+
+            <rect x="64" y="98" width="96" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="112" y="119" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="#92400e">🛒 Market</text>
+
+            <!-- TOP-RIGHT QUADRANT (North of Garuda, East of Merpati) -->
+            <rect x="304" y="16" width="122" height="32" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+            <text x="365" y="36" text-anchor="middle" font-family="Nunito" font-size="11.5" font-weight="800" fill="#9d174d">🏠 Mita's House</text>
+
+            <rect x="292" y="56" width="132" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="358" y="78" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="#1e3a8a">🏫 SD Nusantara</text>
+
+            <rect x="336" y="98" width="116" height="32" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+            <text x="394" y="118" text-anchor="middle" font-family="Nunito" font-size="11.5" font-weight="800" fill="#5b21b6">🧸 Playgroup</text>
+
+            <!-- BOTTOM-LEFT QUADRANT (South of Garuda, West of Merpati) -->
+            <rect x="52" y="178" width="122" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+            <text x="113" y="200" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="#9a3412">🏠 Pipit's House</text>
+
+            <!-- BOTTOM-RIGHT QUADRANT (South of Garuda, East of Merpati) -->
+            <rect x="282" y="175" width="124" height="30" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+            <text x="344" y="194" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#854d0e">🏪 Kelontong Shop</text>
+
+            <rect x="414" y="175" width="94" height="30" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+            <text x="461" y="194" text-anchor="middle" font-family="Nunito" font-size="11.5" font-weight="800" fill="#334155">⛪ Church</text>
+
+            <rect x="378" y="208" width="130" height="26" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="443" y="225" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#075985">🏠 Ferdinand's House</text>
+
+            <!-- Bara's House (North/Left side of beach road, in front of South Beach) -->
+            <rect x="278" y="208" width="96" height="26" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="326" y="225" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#991b1b">🏠 Bara's House</text>
+
+            <!-- START Marker -->
+            <circle cx="${st.x}" cy="${st.y}" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="3"/>
+            <rect x="${Math.max(8, Math.min(370, st.x - 62))}" y="${st.y - 30}" width="124" height="20" rx="10" fill="#dc2626"/>
+            <text x="${Math.max(70, Math.min(432, st.x))}" y="${st.y - 16}" text-anchor="middle" font-family="Nunito" font-size="10.5" font-weight="900" fill="#ffffff">📍 ${st.label}</text>
+          </svg>
+          <div class="visual-caption">🗺️ Peta Lingkungan Pipit (Sesuai Buku Halaman 63 &amp; 73) — Bayangkan kamu berjalan dari titik merah <b>START</b>!</div>
+        </div>
+      `;
+    }
+
+    function startQuiz(onlyMissed = false) {
+      const inputEl = document.getElementById("studentName");
+      if (!onlyMissed) {
+        const val = inputEl.value.trim();
+        if (val.length < 2) {
+          alert("Tuliskan nama lengkapmu dulu ya sebelum mulai! 😊");
+          inputEl.focus();
+          return;
+        }
+        studentName = val;
+        localStorage.setItem("pa_k5_student_name", studentName);
+        masteredIds = new Set();
+        roundQueue = ALL_QUESTIONS.map((_, i) => i);
+      } else {
+        roundQueue = ALL_QUESTIONS.map((_, i) => i).filter(i => !masteredIds.has(i));
+      }
+      currentPos = 0;
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("finishScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => startQuiz(false));
+    document.getElementById("retryWrongBtn").addEventListener("click", () => startQuiz(true));
+    document.getElementById("restartBtn").addEventListener("click", () => startQuiz(false));
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentPos++;
+      if (currentPos < roundQueue.length) {
+        renderQuestion();
+      } else {
+        showFinish();
+      }
+    });
+
+    function updateHeader() {
+      document.getElementById("metaStudent").textContent = "👤 " + studentName;
+      document.getElementById("metaProgress").textContent = `Soal ${currentPos + 1} / ${roundQueue.length}`;
+      document.getElementById("metaMastered").textContent = `✅ Tuntas: ${masteredIds.size} / ${ALL_QUESTIONS.length}`;
+      const pct = Math.round(((currentPos) / roundQueue.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    function showFeedback(isCorrect, message) {
+      locked = true;
+      const qIdx = roundQueue[currentPos];
+      if (isCorrect) {
+        masteredIds.add(qIdx);
+        playTone("ok");
+      } else {
+        playTone("err");
+      }
+      updateHeader();
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback " + (isCorrect ? "ok" : "err");
+      fb.innerHTML = (isCorrect ? "✅ <b>Benar!</b> " : "❌ <b>Kurang tepat.</b> ") + message;
+      fb.classList.remove("hidden");
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.textContent = (currentPos + 1 < roundQueue.length) ? "Soal Berikutnya ➜" : "Lihat Hasil Akhir 🏁";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function renderQuestion() {
+      locked = false;
+      updateHeader();
+      const qIdx = roundQueue[currentPos];
+      const q = ALL_QUESTIONS[qIdx];
+      const area = document.getElementById("questionArea");
+      const fb = document.getElementById("feedbackBox");
+      const nextBtn = document.getElementById("nextBtn");
+      fb.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      let headerHtml = `
+        <div class="type-badge">${q.badge}</div>
+        <div class="q-instruction">💡 <b>Petunjuk:</b> ${q.instruction}</div>
+        <div class="q-prompt">${q.prompt}</div>
+      `;
+
+      if (q.prep) headerHtml += createPrepVisual(q.prep);
+      if (q.sign) headerHtml += createSignVisual(q.sign);
+      if (q.map) headerHtml += createMapVisual(q.map);
+
+      if (q.comic) {
+        headerHtml += `<div class="comic-box">` + q.comic.map(b => `
+          <div class="bubble-row ${b.side === 'right' ? 'right' : 'left'}">
+            <div class="bubble-name">${b.who}</div>
+            <div class="bubble ${b.blank ? 'blank' : ''}">${b.text}</div>
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      area.innerHTML = headerHtml + `<div id="interactiveZone"></div>`;
+      const zone = document.getElementById("interactiveZone");
+
+      if (q.type === "mc") {
+        renderMC(q, zone);
+      } else if (q.type === "tf" || q.type === "sort") {
+        renderTwoChoice(q, zone);
+      } else if (q.type === "builder") {
+        renderBuilder(q, zone);
+      } else if (q.type === "match") {
+        renderMatch(q, zone);
+      } else if (q.type === "order") {
+        renderOrder(q, zone);
+      }
+    }
+
+    function renderMC(q, zone) {
+      const opts = shuffle(q.options.map((txt, idx) => ({ txt, isCorrect: idx === q.answer })));
+      const letters = ["A", "B", "C", "D"];
+      const grid = document.createElement("div");
+      grid.className = "options-grid";
+      opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt.txt}</span>`;
+        btn.addEventListener("click", () => {
+          if (locked) return;
+          const allBtns = grid.querySelectorAll(".opt-btn");
+          allBtns.forEach((b, j) => {
+            b.disabled = true;
+            if (opts[j].isCorrect) b.classList.add("correct");
+          });
+          if (!opt.isCorrect) btn.classList.add("wrong");
+          showFeedback(opt.isCorrect, q.explanation);
+        });
+        grid.appendChild(btn);
+      });
+      zone.appendChild(grid);
+    }
+
+    function renderTwoChoice(q, zone) {
+      const grid = document.createElement("div");
+      grid.className = "options-grid two-col";
+      q.choices.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn big-card";
+        btn.innerHTML = `<span class="opt-icon">${c.icon}</span><span>${c.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (locked) return;
+          const isOk = idx === q.answer;
+          const allBtns = grid.querySelectorAll(".opt-btn");
+          allBtns.forEach((b, j) => {
+            b.disabled = true;
+            if (j === q.answer) b.classList.add("correct");
+          });
+          if (!isOk) btn.classList.add("wrong");
+          showFeedback(isOk, q.explanation);
+        });
+        grid.appendChild(btn);
+      });
+      zone.appendChild(grid);
+    }
+
+    function renderBuilder(q, zone) {
+      const tiles = shuffle(q.words.map((w, idx) => ({ id: idx, word: w })));
+      let picked = [];
+
+      zone.innerHTML = `
+        <div class="builder-tray" id="bTray"><span class="tray-placeholder">Ketuk kata-kata di bawah secara berurutan...</span></div>
+        <div class="word-bank" id="bBank"></div>
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" id="bReset">↺ Ulangi Susunan</button>
+          <button type="button" class="btn btn-primary" id="bCheck" disabled>✔ Cek Jawaban</button>
+        </div>
+      `;
+
+      const tray = zone.querySelector("#bTray");
+      const bank = zone.querySelector("#bBank");
+      const resetBtn = zone.querySelector("#bReset");
+      const checkBtn = zone.querySelector("#bCheck");
+
+      function draw() {
+        tray.innerHTML = "";
+        if (picked.length === 0) {
+          tray.innerHTML = `<span class="tray-placeholder">Ketuk kata-kata di bawah secara berurutan...</span>`;
+        } else {
+          picked.forEach((tile, pos) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip in-tray";
+            chip.textContent = tile.word;
+            chip.disabled = locked;
+            chip.addEventListener("click", () => {
+              if (locked) return;
+              picked.splice(pos, 1);
+              draw();
+            });
+            tray.appendChild(chip);
+          });
+        }
+
+        bank.innerHTML = "";
+        tiles.forEach(tile => {
+          const isUsed = picked.some(p => p.id === tile.id);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip" + (isUsed ? " used" : "");
+          chip.textContent = tile.word;
+          chip.disabled = locked || isUsed;
+          chip.addEventListener("click", () => {
+            if (locked || isUsed) return;
+            picked.push(tile);
+            draw();
+          });
+          bank.appendChild(chip);
+        });
+
+        checkBtn.disabled = locked || picked.length !== q.words.length;
+        resetBtn.disabled = locked || picked.length === 0;
+      }
+
+      resetBtn.addEventListener("click", () => {
+        if (locked) return;
+        picked = [];
+        draw();
+      });
+
+      checkBtn.addEventListener("click", () => {
+        if (locked) return;
+        const userSentence = picked.map(p => p.word).join(" ");
+        const targetSentence = q.words.join(" ");
+        const isOk = userSentence === targetSentence;
+        draw();
+        showFeedback(isOk, isOk ? q.explanation : `Susunan yang tepat: <b>${targetSentence}</b>. ${q.explanation}`);
+      });
+
+      draw();
+    }
+
+    function renderMatch(q, zone) {
+      const leftItems = q.pairs.map((p, i) => ({ id: i, text: p[0] }));
+      const rightItems = shuffle(q.pairs.map((p, i) => ({ id: i, text: p[1] })));
+      let selLeft = null;
+      let matchedSet = new Set();
+      let hadMistake = false;
+
+      zone.innerHTML = `
+        <div class="match-grid">
+          <div class="match-col">
+            <div class="match-col-title">${q.leftTitle || "Bahasa Inggris"}</div>
+            <div id="mLeft" class="match-col"></div>
+          </div>
+          <div class="match-col">
+            <div class="match-col-title">${q.rightTitle || "Pasangannya"}</div>
+            <div id="mRight" class="match-col"></div>
+          </div>
+        </div>
+        <div id="mStatus" style="font-size:0.88rem;font-weight:800;color:#64748b;text-align:center;">
+          Ketuk 1 kartu di kiri, lalu ketuk pasangannya di kanan! (0/3 cocok)
+        </div>
+      `;
+
+      const leftEl = zone.querySelector("#mLeft");
+      const rightEl = zone.querySelector("#mRight");
+      const statusEl = zone.querySelector("#mStatus");
+
+      function draw() {
+        leftEl.innerHTML = "";
+        rightEl.innerHTML = "";
+
+        leftItems.forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "match-card" + (matchedSet.has(item.id) ? " matched" : (selLeft === item.id ? " selected" : ""));
+          btn.textContent = item.text;
+          btn.disabled = locked || matchedSet.has(item.id);
+          btn.addEventListener("click", () => {
+            if (locked || matchedSet.has(item.id)) return;
+            selLeft = item.id;
+            draw();
+          });
+          leftEl.appendChild(btn);
+        });
+
+        rightItems.forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "match-card" + (matchedSet.has(item.id) ? " matched" : "");
+          btn.textContent = item.text;
+          btn.disabled = locked || matchedSet.has(item.id);
+          btn.addEventListener("click", () => {
+            if (locked || matchedSet.has(item.id)) return;
+            if (selLeft === null) {
+              statusEl.textContent = "Pilih kartu di sebelah KIRI dulu ya! 👈";
+              return;
+            }
+            if (selLeft === item.id) {
+              matchedSet.add(item.id);
+              selLeft = null;
+              playTone("ok");
+              statusEl.textContent = `Cocok! (${matchedSet.size}/${q.pairs.length} pasangan benar)`;
+              draw();
+              if (matchedSet.size === q.pairs.length) {
+                if (!hadMistake) {
+                  showFeedback(true, "Semua 3 pasangan tepat tanpa salah! " + q.explanation);
+                } else {
+                  showFeedback(false, "Kamu berhasil mencocokkan semuanya, tapi sempat ada 1 kali salah pilih tadi. Nanti kita ulang di bagian Perbaiki ya supaya makin hafal! " + q.explanation);
+                }
+              }
+            } else {
+              hadMistake = true;
+              playTone("err");
+              btn.classList.add("shake");
+              statusEl.textContent = "Belum cocok, coba pasangan lain ya!";
+              setTimeout(() => {
+                btn.classList.remove("shake");
+              }, 380);
+            }
+          });
+          rightEl.appendChild(btn);
+        });
+      }
+
+      draw();
+    }
+
+    function renderOrder(q, zone) {
+      const items = shuffle(q.steps.map((s, idx) => ({ id: idx, text: s })));
+      let pickedIds = [];
+
+      zone.innerHTML = `
+        <div class="order-list" id="oList"></div>
+        <div class="action-row">
+          <button type="button" class="btn btn-secondary" id="oReset">↺ Ulangi Urutan</button>
+          <button type="button" class="btn btn-primary" id="oCheck" disabled>✔ Cek Urutan</button>
+        </div>
+      `;
+
+      const listEl = zone.querySelector("#oList");
+      const resetBtn = zone.querySelector("#oReset");
+      const checkBtn = zone.querySelector("#oCheck");
+
+      function draw() {
+        listEl.innerHTML = "";
+        items.forEach(item => {
+          const orderPos = pickedIds.indexOf(item.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "order-item" + (orderPos !== -1 ? " picked" : "");
+          btn.disabled = locked;
+          btn.innerHTML = `<span class="order-num">${orderPos !== -1 ? orderPos + 1 : "?"}</span><span>${item.text}</span>`;
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            const existing = pickedIds.indexOf(item.id);
+            if (existing !== -1) {
+              pickedIds.splice(existing, 1);
+            } else {
+              pickedIds.push(item.id);
+            }
+            draw();
+          });
+          listEl.appendChild(btn);
+        });
+        checkBtn.disabled = locked || pickedIds.length !== q.steps.length;
+        resetBtn.disabled = locked || pickedIds.length === 0;
+      }
+
+      resetBtn.addEventListener("click", () => {
+        if (locked) return;
+        pickedIds = [];
+        draw();
+      });
+
+      checkBtn.addEventListener("click", () => {
+        if (locked) return;
+        const isOk = pickedIds.every((id, i) => id === i);
+        draw();
+        const correctList = q.steps.map((s, i) => `${i+1}) ${s}`).join(" → ");
+        showFeedback(isOk, isOk ? q.explanation : `Urutan yang tepat: <b>${correctList}</b>. ${q.explanation}`);
+      });
+
+      draw();
+    }
+
+    function showFinish() {
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("finishScreen").classList.remove("hidden");
+
+      const total = ALL_QUESTIONS.length;
+      const done = masteredIds.size;
+      const score = Math.round((done / total) * 100);
+      const isPass = done === total;
+
+      const now = new Date();
+      const timeStr = now.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) +
+        ", " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resSubject").textContent = "Kelas 5 — Bahasa Inggris";
+      document.getElementById("resTopic").textContent = CONFIG.shortTopic;
+      document.getElementById("resScore").textContent = `${score} / 100 (${done} dari ${total} benar)`;
+      document.getElementById("resTime").textContent = timeStr;
+
+      const badge = document.getElementById("certBadge");
+      const retryBtn = document.getElementById("retryWrongBtn");
+      const ssNote = document.getElementById("screenshotNote");
+
+      if (isPass) {
+        playTone("win");
+        document.getElementById("certTrophy").textContent = "🏆";
+        badge.textContent = "TUNTAS 100%";
+        badge.className = "cert-badge";
+        document.getElementById("certHeading").textContent = "Selamat, " + studentName + "! 🎉";
+        document.getElementById("certSub").textContent = "Kamu berhasil menuntaskan semua 25 soal dengan sempurna!";
+        document.getElementById("resStatus").textContent = "✅ TUNTAS (LULUS)";
+        retryBtn.classList.add("hidden");
+        ssNote.classList.remove("hidden");
+      } else {
+        const remaining = total - done;
+        document.getElementById("certTrophy").textContent = "💪";
+        badge.textContent = "BELUM TUNTAS — AYO PERBAIKI!";
+        badge.className = "cert-badge pending";
+        document.getElementById("certHeading").textContent = "Sedikit Lagi, " + studentName + "!";
+        document.getElementById("certSub").textContent = `Masih ada ${remaining} soal yang perlu diperbaiki supaya nilaimu jadi 100.`;
+        document.getElementById("resStatus").textContent = `⏳ Belum Tuntas (Kurang ${remaining} soal)`;
+        retryBtn.textContent = `🔁 Perbaiki ${remaining} Soal yang Salah`;
+        retryBtn.classList.remove("hidden");
+        ssNote.classList.add("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
